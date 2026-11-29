@@ -45,7 +45,7 @@ permissions:
 ---
 ```
 
-`mode: subagent` runs the agent as an isolated subagent dispatched by the host. An `effect: deny` rule on the `edit` action makes it read-only.
+`mode: subagent` runs the agent as an isolated subagent dispatched by the host. An `effect: deny` rule on the `edit` action makes it read-only. A manual-only agent adds `hidden: true` and sets its `model:` in the same frontmatter, as `agents/acceptance.md` does.
 
 ## Skills and agents currently in this repo
 
@@ -74,6 +74,7 @@ When editing an agent:
 1. Read the existing agent file first to understand its scope, `mode`, and `permission`.
 2. Keep the `description` accurate — the host uses it to decide when to dispatch the agent.
 3. Keep the body focused on what the agent must do and what it must return. Do not duplicate skill content; reference a skill by name if the agent should apply it.
+4. For a hidden agent, the rule for when the main agent launches it lives in `configs/AGENTS.md` (for `acceptance`, the section "Acceptance check"). Change the rule and the agent file together.
 
 ## Installing skills and agents
 
@@ -88,7 +89,7 @@ opencode (global config lives under `~/.config/opencode/`, not `~/.opencode/`):
 <project>/.opencode/agents/<agent-name>.md    # agents, project scope
 ```
 
-The host reads the frontmatter to decide when to invoke; nothing else needs configuration. In opencode, an agent's model is set in `opencode.json` under `agents.<name>`; its permissions may live in the agent file or in that entry.
+The host reads the frontmatter to decide when to invoke; nothing else needs configuration, except that a hidden agent also needs its launch rule in `configs/AGENTS.md`. An agent's model is set in its frontmatter (`model:`) or in `opencode.json` under `agents.<name>`; its permissions may live in the agent file or in that entry. `hidden: true` keeps an agent out of the subagent catalog while it can still be launched by name.
 
 The live opencode config at `~/.config/opencode/` holds **copies** of this repo's skills, agents, and `configs/` files (not symlinks). After changing this repo, re-copy the changed items there.
 

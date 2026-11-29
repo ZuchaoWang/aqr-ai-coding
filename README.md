@@ -1,6 +1,6 @@
 # aqr-ai-coding
 
-Custom AI-coding skills and agents — three pattern skills (code patterns, design system, doc patterns), one cross-cutting working-principles skill, one manual-only cleanup skill, and one visual inspection subagent. Source repository — install by copying the relevant directory into the host's skills or agents location (user or project scope), then point the agent at it from the project's `AGENTS.md`. Universal-floor items typically go at user scope; taste-based items at project scope, only in projects that want them.
+Custom AI-coding skills and agents — three pattern skills (code patterns, design system, doc patterns), one cross-cutting working-principles skill, one manual-only cleanup skill, and one manual-only acceptance subagent. Source repository — install by copying the relevant directory into the host's skills or agents location (user or project scope), then point the agent at it from the project's `AGENTS.md`. Universal-floor items typically go at user scope; taste-based items at project scope, only in projects that want them.
 
 ## Skills
 
@@ -15,9 +15,9 @@ All five skills are doc only — no executable code. `aqr-cleanup` is manual-onl
 
 ## Agents
 
-Focused subagents installed into the host's agents location; invoked by the host agent when their `description` matches the task.
+A focused subagent installed into the host's agents location. The host agent invokes a visible agent when its `description` matches the task. A hidden agent is launched only by name, when the user names it.
 
-- `visual` — General-purpose agent with vision: reads and edits code and can see screenshots, images, SVG/PNG, and rendered PDFs. Use for any task where pixels matter - investigating rendering bugs, verifying UI, reading diagrams, or repairing what it finds. Returns `CLARIFY` when context is insufficient, otherwise completes the task like any general agent. The vision-capable model is configured externally, not in the agent file.
+- `acceptance` — Acceptance check of the main agent's report against the requirement: the user's words, or the spec or design document that holds it. The main agent writes the report first (the result, each requirement item with how it was checked, its decisions) and passes it. The agent believes those checks and does not run them again. It finds what is not implemented or not checked, judges whether the result and the decisions are reasonable, tries a few corner cases, and for a web UI takes a few screenshots and clicks a few buttons. It reports `PASS` or `FAIL`. Hidden from the subagent catalog, so the main agent launches it by name only when the user names it: once when the user asks only for a check, or before a task or an autonomous run is reported as done, with at most 3 runs on `FAIL`. It does not edit. It returns `CLARIFY` when the brief lacks the requirement, the report or the location of the work. The rule for when the main agent launches it is in `configs/AGENTS.md`, section "Acceptance check".
 
 ## Layout
 
@@ -42,7 +42,7 @@ Copy the item verbatim into the host's location:
 <project>/.opencode/agents/<agent-name>.md    # agents, project scope
 ```
 
-The host reads each file's frontmatter to decide when to invoke; nothing else needs configuration. After changing this repo, re-copy changed items into `~/.config/opencode/` — the live config holds copies, not symlinks.
+The host reads each file's frontmatter to decide when to invoke; nothing else needs configuration, except for the hidden `acceptance` agent: it also needs its launch rule, the section "Acceptance check" in `configs/AGENTS.md`. After changing this repo, re-copy changed items into `~/.config/opencode/` — the live config holds copies, not symlinks.
 
 `opencode.json` references `~/.config/opencode/machine.md` for machine-specific instructions. That file is intentionally outside this repo — each machine keeps its own, and OpenCode silently skips it when absent.
 
