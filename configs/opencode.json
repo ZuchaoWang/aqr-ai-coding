@@ -6,7 +6,7 @@
   "instructions": ["~/.config/opencode/machine.md"],
   "agents": {
     "plan": {
-      "model": "{env:OC_PLAN_MODEL}"
+      "disabled": true
     },
     "general": {
       "model": "{env:OC_SMALL_MODEL}"
@@ -42,6 +42,7 @@
     "clinepass": {
       "name": "ClinePass",
       "package": "aisdk:@ai-sdk/openai-compatible",
+      "env": ["CLINEPASS_API_KEY"],
       "settings": {
         "baseURL": "https://api.cline.bot/api/v1"
       },
@@ -64,6 +65,7 @@
       }
     },
     "github-copilot": {
+      "env": ["COPILOT_GITHUB_TOKEN"],
       "models": {
         "gpt-6.1-terra": { "limit": { "context": 300000 } },
         "gpt-6-luna": { "limit": { "context": 300000 } },
@@ -96,6 +98,7 @@
       }
     },
     "opencode-go": {
+      "env": ["OPENCODE_API_KEY"],
       "models": {
         "glm-5.3-flash": { "limit": { "context": 300000 } },
         "deepseek-v4.1-flash": { "limit": { "context": 300000 } },
@@ -131,6 +134,7 @@
       }
     },
     "zai-coding-plan": {
+      "env": ["ZHIPU_API_KEY"],
       "models": {
         "glm-5.4": { "limit": { "context": 300000 } },
         "glm-5.3-flash": { "limit": { "context": 300000 } },
@@ -144,7 +148,7 @@
         "type": "remote",
         "url": "https://api.z.ai/api/mcp/web_reader/mcp",
         "headers": {
-          "Authorization": "Bearer {env:Z_AI_API_KEY}"
+          "Authorization": "Bearer {env:ZHIPU_API_KEY}"
         },
         "timeout": { "execution": 10000 }
       },
@@ -152,7 +156,7 @@
         "type": "remote",
         "url": "https://api.z.ai/api/mcp/web_search_prime/mcp",
         "headers": {
-          "Authorization": "Bearer {env:Z_AI_API_KEY}"
+          "Authorization": "Bearer {env:ZHIPU_API_KEY}"
         },
         "timeout": { "execution": 10000 }
       }
