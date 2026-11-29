@@ -96,6 +96,7 @@
         "claude-haiku-5.5": { "disabled": true },
         "claude-opus-4.8": { "disabled": true },
         "claude-opus-4.8-fast": { "disabled": true },
+        "claude-opus-5": { "disabled": true },
         "claude-opus-5.5": { "disabled": true },
         "claude-sonnet-4.6": { "disabled": true },
         "claude-sonnet-5": { "disabled": true },
@@ -106,6 +107,7 @@
         "grok-4.5": { "disabled": true },
         "gpt-5.4-nano": { "disabled": true },
         "gpt-5.6-sol": { "disabled": true },
+        "gpt-5.6-terra": { "disabled": true },
         "gpt-6-astra": { "disabled": true },
         "gpt-6-sol": { "disabled": true },
         "gpt-6.1-sol": { "disabled": true },
@@ -150,6 +152,8 @@
         "kimi-k2.7-code": { "disabled": true },
         "kimi-k3": { "disabled": true },
         "longcat-2.5": { "disabled": true },
+        "mimo-v2.5": { "disabled": true },
+        "mimo-v2.5-pro": { "disabled": true },
         "mimo-v2.6-flash": { "disabled": true },
         "mimo-v2.6-pro": { "disabled": true },
         "minimax-m3": { "disabled": true },
@@ -168,6 +172,7 @@
       "models": {
         "glm-5.4": { "limit": { "context": 300000 } },
         "glm-5.3-flash": { "limit": { "context": 300000 } },
+        "glm-5.3-highspeed": { "disabled": true },
         "glm-5.3": { "disabled": true }
       }
     }
