@@ -38,6 +38,14 @@
     { "action": "edit", "resource": "/tmp/*", "effect": "allow" },
     { "action": "websearch", "resource": "*", "effect": "allow" }
   ],
+  "policies": [
+    { "action": "provider.use", "resource": "*", "effect": "deny" },
+    { "action": "provider.use", "resource": "zai-coding-plan", "effect": "allow" },
+    { "action": "provider.use", "resource": "clinepass", "effect": "allow" },
+    { "action": "provider.use", "resource": "github-copilot", "effect": "allow" },
+    { "action": "provider.use", "resource": "opencode-go", "effect": "allow" },
+    { "action": "provider.use", "resource": "opencode", "effect": "allow" }
+  ],
   "providers": {
     "clinepass": {
       "name": "ClinePass",
@@ -69,6 +77,7 @@
       "models": {
         "gpt-6.1-terra": { "limit": { "context": 300000 } },
         "gpt-6-luna": { "limit": { "context": 300000 } },
+        "gpt-6.2-sol": { "limit": { "context": 300000 } },
         "auto": { "disabled": true },
         "gemini-3.8-flash": { "disabled": true },
         "gemini-4-hydrogen": { "disabled": true },
@@ -79,7 +88,28 @@
         "kimi-k3": { "disabled": true },
         "mai-code-1.1-flash": { "disabled": true },
         "mai-code-2": { "disabled": true },
-        "mai-code-2-flash": { "disabled": true }
+        "mai-code-2-flash": { "disabled": true },
+        "claude-fable-5": { "disabled": true },
+        "claude-fable-5.1": { "disabled": true },
+        "claude-fable-5.2": { "disabled": true },
+        "claude-haiku-4.5": { "disabled": true },
+        "claude-haiku-5.5": { "disabled": true },
+        "claude-opus-4.8": { "disabled": true },
+        "claude-opus-4.8-fast": { "disabled": true },
+        "claude-opus-5.5": { "disabled": true },
+        "claude-sonnet-4.6": { "disabled": true },
+        "claude-sonnet-5": { "disabled": true },
+        "claude-sonnet-5.5": { "disabled": true },
+        "gemini-4-argon": { "disabled": true },
+        "gemini-4-carbon": { "disabled": true },
+        "gemini-4-neon": { "disabled": true },
+        "grok-4.5": { "disabled": true },
+        "gpt-5.4-nano": { "disabled": true },
+        "gpt-5.6-sol": { "disabled": true },
+        "gpt-6-astra": { "disabled": true },
+        "gpt-6-sol": { "disabled": true },
+        "gpt-6.1-sol": { "disabled": true },
+        "gpt-6.2-astra": { "disabled": true }
       }
     },
     "opencode": {
@@ -98,7 +128,7 @@
       }
     },
     "opencode-go": {
-      "env": ["OPENCODE_API_KEY"],
+      "env": ["OPENCODE_GO_API_KEY"],
       "models": {
         "glm-5.3-flash": { "limit": { "context": 300000 } },
         "deepseek-v4.1-flash": { "limit": { "context": 300000 } },
