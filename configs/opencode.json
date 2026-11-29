@@ -39,49 +39,6 @@
     { "action": "websearch", "resource": "*", "effect": "allow" }
   ],
   "providers": {
-    "ark-agent-plan": {
-      "name": "Ark Agent Plan",
-      "package": "aisdk:@ai-sdk/openai-compatible",
-      "settings": {
-        "baseURL": "https://ark.cn-beijing.volces.com/api/plan/v3"
-      },
-      "models": {
-        "deepseek-v4.1-flash": {
-          "name": "deepseek-v4.1-flash",
-          "limit": { "context": 200000, "output": 4096 },
-          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] }
-        },
-        "glm-latest": {
-          "name": "glm-latest",
-          "limit": { "context": 200000, "output": 65536 },
-          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] }
-        },
-        "kimi-k3": {
-          "name": "kimi-k3",
-          "limit": { "context": 200000, "output": 65536 },
-          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] }
-        }
-      }
-    },
-    "ark-coding-plan": {
-      "name": "Ark Coding Plan",
-      "package": "aisdk:@ai-sdk/openai-compatible",
-      "settings": {
-        "baseURL": "https://ark.cn-beijing.volces.com/api/coding/v3"
-      },
-      "models": {
-        "deepseek-v4.1-flash": {
-          "name": "deepseek-v4.1-flash",
-          "limit": { "context": 200000, "output": 4096 },
-          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] }
-        },
-        "glm-latest": {
-          "name": "glm-latest",
-          "limit": { "context": 200000, "output": 65536 },
-          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] }
-        }
-      }
-    },
     "clinepass": {
       "name": "ClinePass",
       "package": "aisdk:@ai-sdk/openai-compatible",
@@ -89,24 +46,19 @@
         "baseURL": "https://api.cline.bot/api/v1"
       },
       "models": {
-        "cline-pass/kimi-k3": {
-          "name": "kimi-k3",
-          "limit": { "context": 200000, "output": 65536 },
+        "cline-pass/kimi-k3.1-pro": {
+          "name": "kimi-k3.1-pro",
+          "limit": { "context": 300000, "output": 65536 },
           "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] }
         },
-        "cline-pass/deepseek-v4.1-flash": {
+        "cline-pass/deepseek-v4.1-flash-1017": {
           "name": "deepseek-v4.1-flash",
-          "limit": { "context": 200000, "output": 4096 },
-          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] }
-        },
-        "cline-pass/glm-5.3": {
-          "name": "glm-5.3",
-          "limit": { "context": 200000, "output": 65536 },
-          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] }
+          "limit": { "context": 300000, "output": 65536 },
+          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] }
         },
         "cline-pass/glm-5.3-flash": {
           "name": "glm-5.3-flash",
-          "limit": { "context": 200000, "output": 65536 },
+          "limit": { "context": 300000, "output": 65536 },
           "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] }
         }
       }
