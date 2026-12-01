@@ -15,7 +15,7 @@ All five skills are doc only — no executable code. `aqr-cleanup` is manual-onl
 
 ## Agents
 
-[`review`](agents/review.md) uses the model configured in `OC_BIG_MODEL` to independently review code and documentation when the user or an active workflow requests it. It reports findings without drafting or editing. The primary agent decides how to act on the findings.
+[`review`](agents/review.md) uses the model configured in `OC_BIG_MODEL` to review specifications and implementation plans before work begins, the complete user request after inline or delegated implementation, and work the user explicitly asks it to review. It does not replace intermediate task reviewers. It reports findings without drafting or editing; the primary agent decides how to act on them.
 
 ## Layout
 

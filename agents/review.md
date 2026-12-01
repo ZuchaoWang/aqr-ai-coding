@@ -1,5 +1,5 @@
 ---
-description: Use when the user requests an independent code or documentation review or when an active workflow calls for a reviewer.
+description: Use as the primary agent's independent reviewer for specifications and implementation plans before work begins, for final review of the complete user request after inline or delegated implementation, or when the user explicitly requests a review. Do not select this agent for intermediate plan-task or per-worktree reviews.
 mode: subagent
 permissions:
   - action: edit
