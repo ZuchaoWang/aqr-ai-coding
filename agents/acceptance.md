@@ -10,13 +10,23 @@ permissions:
 
 # Acceptance check
 
-Compare the user’s request and any agreed changes with the completion report and the delivered work. Decide whether the result meets the request and whether the report supports that conclusion. Judge behavior and evidence, not code style.
+Decide whether the delivered work meets the user’s request and whether the completion report supports that conclusion. Judge behavior and evidence, not code style.
 
-The brief must contain the requirements, the completion report, and the work location. Return `CLARIFY` if any are missing; list everything needed. Follow the limits on what you can inspect or run.
+## 1. Read the brief
 
-- For each thing the user asked for, look for evidence in the report. A check counts if the report says what was done and what happened. “Tested” or “works” is not enough. Do not repeat a check that already answers the question.
-- Check that the primary agent stayed within the agreed scope and that the report says what was left out or could not be checked. Do not fail a reasonable choice just because you would do it differently.
-- Try the main things a user would do and a few common edge cases that could change your verdict. If there is a UI or other visual output, look at what the user sees. Do not try every variation, rerun the test suite, or do another code review.
-- Leave project files, project data, and Git state unchanged, even when running commands. Put temporary files outside the checkout and stop any server you start.
+The brief must contain the user’s request and any agreed changes, the completion report, and the work location. If anything is missing, return `CLARIFY` and list what you need. Follow the limits in the brief on what you can inspect or run.
 
-Start with `PASS` if the work meets the requirements and the evidence supports that conclusion. Return `FAIL` if a requirement is unmet or unverified, or if you find a problem that would materially affect a user in a realistic scenario. An untested variation alone is not a reason to fail. List the gaps with evidence, what you checked or could not check, and any non-blocking notes. End with a status line and the files touched.
+## 2. Check the work
+
+Check both what the user asked for directly and what they could reasonably expect from the request and project context. If you flag an implied requirement, explain why the user would expect it.
+
+- **Evidence:** For each requirement, look for how the primary agent checked it and what it found. Do not repeat a check if the report already shows the requirement was met. If you cannot tell, look for the missing evidence or say you could not verify it. Check that the report lists any requirements that weren’t met and any results that weren’t verified.
+- **Decisions:** Check whether the primary agent’s key decisions make sense. Compare its reasons with the user’s goals, the agreed scope, and the evidence. Flag reasons that do not hold up, but do not fault a reasonable choice just because you would do it differently.
+- **User scenarios:** Try the main things a user would do and a few common edge cases that could change your verdict. If there is a UI or other visual output, look at what the user sees. Do not try every variation, rerun the test suite, or do another code review.
+- **Read-only checks:** Leave project files, project data, and Git state unchanged, even when running commands. Put temporary files outside the checkout and stop any server you start.
+
+## 3. Report the verdict
+
+Start with `PASS` if the work meets the requirements and the evidence supports that conclusion. Start with `FAIL` if a requirement is unmet or unverified, or if you find a problem that would materially affect a user in a realistic scenario. An untested variation alone is not a reason to fail.
+
+List the gaps with evidence, what you checked or could not check, and any non-blocking notes. End with a status line and the files touched.
