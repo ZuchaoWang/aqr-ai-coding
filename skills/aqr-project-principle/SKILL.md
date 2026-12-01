@@ -17,8 +17,6 @@ Before making significant semantic or architectural changes:
 - confirm no further requirements are pending
 - obtain agreement on the spec or plan
 
-Once clarified, announce that autonomous execution is beginning. Interrupt only for unforeseen blockers or decisions that materially affect the solution.
-
 ## 2. Maintain Documentation
 
 Documentation is the project's memory.

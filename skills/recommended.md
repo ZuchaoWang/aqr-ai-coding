@@ -68,9 +68,9 @@ https://github.com/anthropics/skills
 
 ## 8. K-Dense
 
-https://github.com/K-Dense-AI/scientific-agent-skills. No API keys are
-needed, except by `research-lookup`, whose default search path requires
-`PARALLEL_API_KEY`.
+<https://github.com/K-Dense-AI/scientific-agent-skills>.
+
+Skip `PARALLEL_API_KEY` and `OPENROUTER_API_KEY` for this setup.
 
 - `paper-lookup`, `research-lookup` — find scientific papers and compile
   current scholarly evidence for a research question.

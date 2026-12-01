@@ -12,7 +12,7 @@ After every non-trivial fix, verify it: run the project's tests if available, ot
 
 ## Thorough mode
 
-Full cleanup pass with three-phase workflow and clarification checkpoints.
+Fix clear, low-risk issues, then report anything that remains open.
 
 Issues in scope, found by reading docs and code together:
 
@@ -25,21 +25,15 @@ Issues in scope, found by reading docs and code together:
 
 Catalog issues from all categories above. Fix the obvious ones immediately - where the correct fix is clear and low-risk (typos, stale references, simple renames, isolated dead code, mechanical refactors, clear bug fixes such as a missing null check). Where doc and code disagree, fix the side that does not match the intended design; consult git history if the intent is unclear. Smallest change that cleanly fixes each. No speculative refactors. Verify each fix.
 
-Defer anything ambiguous to phase 2.
+Leave ambiguous items unchanged and report them in step 2.
 
-### 2. Report items that need clarification
+### 2. Report and stop
 
-For each deferred item:
+Summarize what you fixed and verified. For each unresolved item:
 
 - describe the problem and where it lives
 - state the options and the trade-off
-- name the side you would fix if forced to choose
-
-Pause for the user to clarify intent.
-
-### 3. Fix the clarified items
-
-Apply the confirmed fixes, then verify each.
+- recommend a next step
 
 ## Quick mode
 
@@ -53,12 +47,12 @@ Issues in scope:
 - Isolated dead code that is obviously unused.
 - Mechanical corrections - missing punctuation, wrong casing, formatting slips.
 
-Anything not an obvious fix is skipped and noted in the report, not deferred for clarification.
+Skip anything that is not an obvious fix and note it in the report.
 
 ### 1. Scan and fix
 
-Scan for issues in the scope above. Fix each one immediately - smallest change that cleanly fixes it. Verify each fix. No clarification phase; anything ambiguous is skipped.
+Scan for issues in the scope above. Fix each one immediately - smallest change that cleanly fixes it. Verify each fix, then report the results.
 
 ## Report
 
-Summarize changes by file with reason. In thorough mode, distinguish outright fixes (phase 1) from clarified fixes (phase 3). In quick mode, list skipped items separately. Flag anything still open.
+Summarize changes by file and explain why they were made. Say what you verified and list skipped or unresolved items separately.
