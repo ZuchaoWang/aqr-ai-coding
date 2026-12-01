@@ -1,10 +1,10 @@
 # Blueprint: docs tree
 
-A reference structure for the `docs/` folder of code projects — deployed systems and libraries — with optional files marked. Not every project needs every file; add what applies.
+A reference structure for the `docs/` folder of code projects, including deployed systems and libraries. Every entry is optional. Give a topic its own file only when readers benefit from finding it separately.
 
 ## 1. Recommended docs structure
 
-`docs/index.md` is the ground truth for a project's docs — the map of what actually exists. The shape below is a baseline: use it to bootstrap a new docs tree or to audit an existing one for drift. It is not a prescription — do not impose it on a project that has diverged; report drift instead.
+Add `docs/index.md` when readers need a map, and keep it matched to the files that actually exist. Use the paths below as examples when adding docs or auditing an existing tree.
 
 ```
 docs/
@@ -23,12 +23,12 @@ docs/
     related_works.md      # existing works related
     brainstorm.md         # discussion of possible designs
 
-  implementation/         # the repo's implementation designs: system-level design plus one design doc per module
-    design.md             # top-level implementation design: data and state, decomposition, data and control flow
+  implementation/         # system architecture and module design
+    architecture.md       # system architecture: modules, shared state, and data and control flow
     tech_stack.md         # languages, frameworks, toolchain, rationale
     deploy.md             # optional; only for projects which run as independent services
 
-    modules/              # one implementation design doc per module, named after the module
+    modules/              # module designs that warrant a separate doc
       {{module_name}}.md  # that module's implementation design doc: data and state, decomposition, data and control flow, nontrivial implementation hints
 
   client_docs/            # optional; verbatim requirements and feedback from the client

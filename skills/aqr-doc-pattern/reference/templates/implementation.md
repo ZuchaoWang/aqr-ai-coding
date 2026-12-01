@@ -1,10 +1,10 @@
-# Implementation design content criteria
+# System architecture and module design
 
-Criteria for implementation design docs — the top-level doc for the system and one design doc per module. The doc does not define the public interface: at system level the interface is defined in the api design doc, at submodule level in the parent module's implementation design doc — this doc starts from the predefined interface and describes how it is implemented at a high level. Class- and function-level detail lives in code.
+Use this checklist for both system architecture and module design. Start from the agreed interface, whether defined in the API contract or by the parent module. Describe how the system or module is implemented at a high level. Class- and function-level detail lives in code.
 
 ## 1. Purpose
 
-A reviewer reads it and can reproduce the design's shape from the text, without reading code. Depth stops at child level: each child is a black box; what is inside a child lives in code and in the child's own implementation design doc.
+A reviewer can understand the design without reading code. Describe each child by its role and contract. The child's internals belong in code or in its own design doc if it has one.
 
 ## 2. Content
 
@@ -20,7 +20,7 @@ A reviewer reads it and can reproduce the design's shape from the text, without 
 
 ## 3. Frontend app variations
 
-For a frontend app or frontend module, section 2 applies with two variations:
+For a frontend app or module, adapt section 2:
 
 - **Data and state** — state which state is globally managed (the store: its slices, what each holds, and who reads each) and which is per component.
 - **Decomposition** — states the component tree: the hierarchy down to component level, a one-line role for each component; the component is the leaf, with no per-component state, data-fetching, or event-handler breakdowns.
@@ -30,4 +30,4 @@ For a frontend app or frontend module, section 2 applies with two variations:
 
 - Trivial implementation detail — including unit-test design — lives in code.
 - No code inventories — no file lists and no method or function names, whether of internals or of children; a child's contract is stated conceptually, not as a signature list.
-- Be concise. Describe what and why, not how it is implemented.
+- Explain implementation choices a reader could not infer from the interface. Leave routine implementation details in code.
