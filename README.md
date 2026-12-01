@@ -15,7 +15,7 @@ All five skills are doc only — no executable code. `aqr-cleanup` is manual-onl
 
 ## Agents
 
-[`acceptance`](agents/acceptance.md) checks finished work against the complete request and the primary agent’s report. It uses `OC_BIG_MODEL` and runs at the end of autonomous coding work or when the user explicitly requests an acceptance check. It reports a verdict without editing. See the [acceptance check rules](configs/AGENTS.md#acceptance-check).
+[`acceptance`](agents/acceptance.md) checks finished work against the complete request and the primary agent’s report. It uses `OC_BIG_MODEL` and runs at the end of every autonomous request or when the user explicitly requests an acceptance check. It reports a verdict without editing. See the [acceptance check rules](configs/AGENTS.md#acceptance-check).
 
 ## Layout
 

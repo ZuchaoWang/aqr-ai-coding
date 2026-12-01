@@ -60,11 +60,12 @@ Delegate independent subtasks on complex requests.
 
 - Run at most five subagents at a time.
 - Give each subagent editing the same repository in parallel its own Git worktree. Follow the [Git workflow](#git-workflow) when merging.
-- Keep working while subagents run. Check on silent ones between chunks of work. If subagents are still running and there is nothing else to do, set at most one 30-minute watchdog for the parent session, tell the user what is pending, and end the turn. Prefer the automations API. Otherwise, use a detached `setsid` loop to send the parent session a prompt every 30 minutes tagged `SUBAGENT-WATCHDOG-<sessionID>`. Stop the watchdog once all subagents have reported.
+- Keep working while subagents run. Check on silent ones between chunks of work. If subagents are still running and there is nothing else to do, set at most one 30-minute watchdog for the parent session, tell the user what is pending, and end the turn. Prefer the automations API. Otherwise, use a detached `setsid` loop to send the parent session a prompt every 30 minutes tagged `SUBAGENT-WATCHDOG-<sessionID>`. Stop the watchdog once all subagents have reported or been stopped.
+- The watchdog is a reminder, not a deadline. Let subagents run while they make progress. If one is stuck and has not returned a usable report, stop that child session with `POST /api/session/{sessionID}/interrupt?resume=false` on the same OpenCode server. Target only the child. Confirm it has stopped and preserve its worktree before taking over or reassigning the task.
 
 ### Acceptance check
 
-In autonomous mode, run an acceptance check on the complete request after final review and verification, but before reporting success, merging, or publishing.
+Run an acceptance check for every complete autonomous request after final review and verification, but before reporting success, merging, or publishing. For report-only work, check the report as the deliverable and leave intentionally deferred work untouched.
 
 1. **Write the completion report.** Say what was delivered, how each requirement was checked and what the check showed, why you made key decisions, and what remains open or unverified.
 2. **Dispatch `acceptance` by name.** Give it the original request and any agreed changes, the completion report, and the work location. Include relevant files or commits, check commands, how to open the UI if there is one, and any restrictions on checks.
