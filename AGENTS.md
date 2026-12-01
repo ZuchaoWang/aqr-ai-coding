@@ -1,12 +1,20 @@
 # AGENTS.md
 
-This file provides guidance to the coding agent when working with code in this repository.
+This file is for contributors to this repository. `configs/AGENTS.md` is the installable global instruction file for OpenCode.
 
 ## Repository purpose
 
-This repository holds custom AI-coding skills and agents. Skills are reusable principles, criteria, and workflows read and applied by the host agent. Agents are focused subagents dispatched by the host for specific tasks. Each skill is a self-contained directory with a `SKILL.md`, optionally with a `reference/` tree of explanatory docs. Each agent is a single markdown file with YAML frontmatter. Skills and agents are designed to compose with execution methodology skills (e.g. Superpowers) but are not tied to any specific one.
+This repository holds custom AI-coding skills and agents. Skills give the host agent reusable guidance. Agents are subagents dispatched for specific tasks.
 
-All skills in this repo are **doc only**. No skill ships executable code. Their effect comes from being read and applied. Agents may ship a small amount of inline guidance but no executable code either.
+Skills and agents in this repository ship documentation only, not executable code.
+
+## Design principles
+
+- **Keep definitions portable.** Skill and agent files must not name this repository or assume its layout or install paths. A skill may link to reference files within its own directory.
+- **Keep definitions independent.** Skills and agents must not name, invoke, or depend on one another. `AGENTS.md` may name both and say when to use them together. Put rules for the primary agent in `configs/AGENTS.md`, not in a subagent definition.
+- **Separate selection from instructions.** Use frontmatter to say what the skill or agent is for and when to choose it. Use the body to say what to do and what to return. Dispatch rules may add mode, brief, and follow-up requirements without repeating the description.
+- **Configure models outside agent files.** Set `agents.<name>.model` in `configs/opencode.json` using an environment reference such as `{env:OC_BIG_MODEL}`. Do not set `model:` or pin a provider or model ID in an agent file.
+- **Limit permissions to the task.** A reviewer that only reports findings should not have file-editing tools. If it can use a shell, its instructions must also forbid writing through the shell.
 
 ## Layout
 
@@ -45,7 +53,7 @@ permissions:
 ---
 ```
 
-`mode: subagent` runs the agent as an isolated subagent dispatched by the host. An `effect: deny` rule on the `edit` action takes away the agent's file-editing tools. Its shell is not restricted, so read-only also rests on its text. An agent that the primary agent must not pick on its own adds `hidden: true`, as `agents/engineering-qa.md` does; its model is set in `configs/opencode.json`.
+`mode: subagent` lets the host dispatch the agent. `hidden: true` keeps it out of the subagent catalog but lets the primary agent call it by name. An `effect: deny` rule on the `edit` action removes file-editing tools, not shell access.
 
 ## Skills and agents currently in this repo
 
@@ -55,8 +63,6 @@ See `README.md` — it is the single source for the skill and agent lists, their
 
 - Markdown files start with a top-level heading (`# Title`).
 - Reference docs use numbered headings and `-` bullets. No `---` horizontal separators.
-- `SKILL.md` files use YAML frontmatter — they are skill definitions, distinct from project docs.
-- Agent files use the subagent frontmatter shown above.
 
 ## Editing skills
 
@@ -71,10 +77,9 @@ When editing a skill:
 
 When editing an agent:
 
-1. Read the existing agent file first to understand its scope, `mode`, and `permission`.
+1. Read the existing agent file first to understand its scope, mode, and permissions.
 2. Keep the `description` accurate — the host uses it to decide when to dispatch the agent.
-3. Keep the body focused on what the agent must do and what it must return. Name no skill in the body: an agent and a skill stay independent, and a skill is named only in the rule in `configs/AGENTS.md`.
-4. For a hidden agent, the rule for when the primary agent launches it lives in `configs/AGENTS.md` (for `engineering-qa`, the section "Delegation"). Change the rule and the agent file together.
+3. If a change affects when or how the primary agent dispatches a hidden agent, update its rule in `configs/AGENTS.md` too.
 
 ## Installing skills and agents
 
@@ -89,9 +94,9 @@ opencode (global config lives under `~/.config/opencode/`, not `~/.opencode/`):
 <project>/.opencode/agents/<agent-name>.md    # agents, project scope
 ```
 
-The host reads the frontmatter to decide when to invoke; nothing else needs configuration, except that a hidden agent also needs its launch rule in `configs/AGENTS.md`. An agent's model is set in its frontmatter (`model:`) or in `opencode.json` under `agents.<name>`; its permissions may live in the agent file or in that entry. `hidden: true` keeps an agent out of the subagent catalog while it can still be launched by name.
+When installing an agent, include its model entry and set the environment variable it references. If the agent is hidden, include its dispatch rule from `configs/AGENTS.md`.
 
-The live opencode config at `~/.config/opencode/` holds **copies** of this repo's skills, agents, and `configs/` files (not symlinks). After changing this repo, re-copy the changed items there.
+The live OpenCode config at `~/.config/opencode/` holds copies, not symlinks. To update that installation, re-copy the changed items.
 
 ## Keeping README in sync
 
@@ -105,4 +110,5 @@ There is no test suite. Verification is by inspection:
 - `grep -rn "^Status:" skills/ agents/` — should return nothing. Markdown files start with a `#` title, not a `Status:` header.
 - `grep -n "^---$" skills/*/SKILL.md` — confirm every SKILL.md has YAML frontmatter (two `---` lines).
 - `grep -n "^---$" agents/*.md` — confirm every agent file has YAML frontmatter (two `---` lines).
-- Read each `SKILL.md` and agent file end-to-end before considering it ready.
+- Check changed definitions for repository references, cross-references to other skills or agents, and model settings outside `configs/opencode.json`.
+- Read each changed `SKILL.md` and agent file end to end before considering it ready.

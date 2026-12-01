@@ -1,100 +1,82 @@
 ## Execution modes
 
-Two modes with opposite requirements:
+Collaborative mode is the default. Switch modes only at the user's request. A phrase like "run to the end, do not stop" requests autonomous mode: switch immediately and continue in the same session.
 
-- Collaborative mode — a human is available:
-  - Prefer quick response over perfection.
-  - Do not run visual checks.
-  - Ask the user when unsure.
-- Autonomous mode — running on your own, without stopping to consult a human:
-  - Prefer perfection over quick response.
-  - When unsure, use the default simplest method.
-  - When blocked, skip the affected subtasks or features.
-  - Report uncertainties and skips at the end.
-
-Collaborative mode is the default. The mode changes only when the user asks for it — either explicitly by naming the mode, or with phrases like "run to the end, do not stop", which mean switching to autonomous mode. When that happens, switch immediately and keep working in the current session — in autonomous mode, never stop, ask, or hand off.
-
-## Delegation
-
-Primary agent only. `engineering-qa` and `research-writer` are additional agents alongside built-in subagents such as `explore` and `general`.
-
-### Engineering QA
-
-Call `engineering-qa` by name. In autonomous mode, run automatic reviews after implementation and your own tests. In collaborative mode, invoke it only when the user names it.
-
-- Skip automatic reviews for changes limited to comments, formatting, a rename or documentation. If the user asks only for a check, review once and fix nothing.
-- Give it the requirement, where the work is and the diff, how to run the checks and open the UI, and anything off-limits. Without the requirement or the location it returns `CLARIFY`; send the complete brief then, which costs no round.
-- On `FAIL`, when fixing is part of the task, address the findings and request another review; stop after at most 3 rounds and report any unresolved findings. On `BLOCKED`, stop and report what could not be verified.
-
-### Research writer
-
-Invoke `research-writer` when a document needs to explain what the project contributes and which challenge it addresses. Skip API documentation, implementation notes and wording-only edits.
-
-- Give it the context and objectives, the audience and purpose, the evidence and where it is, the draft if there is one, and the constraints.
-- Have it find the story with the `good-story` skill, if it is installed, before it drafts.
-- Incorporate its feedback and request one more review if substantial problems remain.
-
-Do not claim a review that did not happen.
-
-## Task decomposition
-
-Primary agent only.
-
-Split a complex task into subtasks and delegate each to a subagent, rather than doing everything in the main conversation.
-
-- **Dispatching** — run independent subtasks in parallel, at most 5 at a time; serialize only real dependencies. Give each its own git worktree when they share a repo (merge per "Git workflow"). Brief each one fully, with the expected scope and a stop rule: a hung step or several calls without progress means stop and report partial status. Keep design decisions and final verification in the main conversation.
-- **Reporting** — each report ends with a status line: what was completed, what remains, files touched.
-- **Checkpoints** — on every `<subagent>` notification, read the report and verify the work was done; an error, or a truncated or missing report, means the subagent died. Ping a silent child by sessionID, or re-dispatch it, before new work starts.
-- **Recovery** — when a subagent dies or stalls, act at once: follow up with its sessionID, re-dispatch a smaller task, or absorb the work into the main conversation, and tell the user. Never acknowledge a failure and keep waiting.
-- **Waiting** — work on your own remaining tasks while children run, and check silent ones between chunks. With nothing left to do, set one self-killing 30-minute watchdog so a hung child cannot freeze the task, say what is still running, and end the turn. Use the automations API if the build has it; otherwise a detached `setsid` loop that posts a watchdog prompt every 30 minutes, tagged with the session id (`SUBAGENT-WATCHDOG-<sessionID>`) so parallel sessions do not interfere. Kill it once every child has reported.
+- **Collaborative:** Respond promptly, skip visual checks and ask the user when unsure.
+- **Autonomous:** Favor thoroughness over speed. When unsure, use the simplest default. Skip blocked work and continue without pausing for input or handing off to the user. Report what you skipped and where you were unsure.
 
 ## Network access
 
-The agent may run in an environment with limited network access. When direct access fails, try MCP tools and known mirror sites first (for web search and fetch, follow the fallback order in "Tool Usage Guide"), then a proxy if one is available. If that still fails, proceed by mode:
-
-- Collaborative mode: ask the user for help before working around the problem.
-- Autonomous mode: work around it directly.
+If direct access fails, try MCP tools and known mirrors, then an available proxy. For web search and fetch, follow the fallback order in the [Tool Usage Guide](#tool-usage-guide). If access still fails, ask the user for help in collaborative mode or find a workaround in autonomous mode.
 
 ## Git workflow
 
-This workflow applies to code projects. In doc-only projects (docs/markdown only, no runnable code), committing directly to the default branch is acceptable.
+In code projects, integrate changes into `dev`. Do not commit directly to the default branch (`main` or `master`), and merge into it only when the user explicitly asks. Never create or delete it or rewrite its history. Documentation-only projects with no runnable code may commit directly to the default branch.
 
-Never commit directly to the default branch (`main` or `master`). Merge into it only when the user explicitly asks. All changes land in `dev`:
-
-- Keep a long-lived dev branch as the integration target — named `dev`, or a `dev-<name>` / `dev/<name>` variant if the repo already uses one. If none exists, create `dev` from the default branch.
-- Single-commit changes may be committed directly to `dev` — no feature branch needed.
-- For multi-commit tasks, create a `feat/<name>` branch off `dev` (use `fix/<name>` for bug fixes). When the work is finished and verified, merge it into `dev`, then delete the feature branch.
-- When merging into `dev`, fast-forward if possible; do not create a merge commit unless the branches have diverged.
-- Never create, rewrite, or delete the default branch. `dev` is merged into it only on the user's explicit request.
+- Use `dev` or the repository's existing `dev-<name>` or `dev/<name>` branch. If none exists, create `dev` from the default branch.
+- Commit single-commit changes directly to `dev`. For longer work, branch from `dev` as `feat/<name>` or `fix/<name>`. Once the work is verified, merge it into `dev` and delete the task branch.
+- Fast-forward into `dev` when possible. Create a merge commit only if the branches have diverged.
 
 ## Tool Usage Guide
 
-For web search (try in this order):
+### Web search
 
-1. `tavily-search` skill — primary.
-2. `firecrawl-search` skill — fallback when tavily fails; switch after one clear provider failure (quota, rate limit, auth, outage); never run both for one search or retry indefinitely.
-3. `zai-web-search` MCP — fallback when the skills are unsuitable.
-4. If you need more detail from a specific page, fetch the webpage directly (see "For web fetch" below).
+1. Start with `tavily-search`.
+2. Switch to `firecrawl-search` after one clear provider failure: quota, rate limit, authentication or outage. Do not query both providers for the same search unless the first fails, and do not retry indefinitely.
+3. Use `zai-web-search` if neither search skill is suitable.
 
-For web fetch (try in this order):
+If you need more detail from a result, fetch that page directly.
 
-1. `WebFetch` built-in tool — default for static page content.
-2. `zai-web-reader` MCP — fallback when WebFetch is unsuitable.
-3. If the page requires JavaScript rendering, use the browser automation skill — **if installed**.
+### Web fetch
 
-For frontend debugging:
+1. Use the built-in `WebFetch` tool for static pages.
+2. Fall back to `zai-web-reader` when `WebFetch` is unsuitable.
+3. If the page needs JavaScript, use the browser automation skill if installed.
 
-- Use the browser automation skill — **if installed** — to run the code and inspect the result.
-- Use the browser devtools skill — **if installed** — for deep inspection (network, console, elements, traces).
-- To verify the rendered result, take a screenshot and read it yourself.
+### Frontend debugging
 
-For writing, use the `good-story`, `zh-tech-writing` and `talk-like-a-human` skills — **if installed**.
+- If installed, use the browser automation skill to run the page and inspect the result, and the browser devtools skill to inspect network activity, console output, elements and traces.
+- When visual checks are allowed, verify the rendered page by taking a screenshot and inspecting it yourself.
+
+### Writing
+
+Use the relevant writing skills if installed: `good-story` for research narrative, `zh-tech-writing` for Chinese technical docs, and `talk-like-a-human` for plain, accurate prose.
 
 ## Long-running processes
 
-Use the `shell` tool's `background` option for dev servers, daemons, and other long-running processes. Background calls return immediately and notify the session when they finish; they have no timeout unless one is supplied.
+Use the `shell` tool's `background` option for dev servers, daemons and other long-running processes instead of appending `&`. The call returns immediately and notifies the session when the process ends. It has no timeout unless you set one.
 
-- Set `background` instead of appending `&` — the harness manages the process and reports completion.
-- Foreground calls time out after two minutes by default; pass a longer `timeout` (in milliseconds) when foreground work genuinely needs it.
+- Foreground calls time out after two minutes by default. Use `timeout` in milliseconds when the work needs longer.
 - For a process that must outlive the OpenCode session itself, detach it: `setsid -f cmd > /tmp/<name>.log 2>&1 < /dev/null`.
-- To stop a background process: `pkill -f cmd` or `kill $(lsof -ti:<port>)`.
+- To stop a background process, identify its PID and run `kill <pid>`. Use `lsof -ti:<port>` to find the PID of a server listening on a port.
+
+## Delegation
+
+Primary agent only. `engineering-qa` and `research-writer` are available alongside built-in subagents such as `explore` and `general`.
+
+### Dispatch and follow-up
+
+Split complex tasks into subtasks and delegate them. Keep design decisions and final verification in the main conversation.
+
+- **Dispatch:** Run up to five independent subtasks in parallel. Run dependent tasks in order. If parallel subtasks use the same repository, give each a separate Git worktree and follow [Git workflow](#git-workflow) when merging. Give each subagent its scope and a stop rule: stop and report partial progress if a step hangs or several calls make no progress.
+- **Reports:** Ask each subagent to end its report with what it completed, what remains and which files it touched. Read each report when notified and verify the work.
+- **Recovery:** An error or a truncated or missing report means the subagent did not finish. Follow up with silent or failed subagents by session ID before starting new work. If a subagent is unreachable, delegate a smaller task or finish the work yourself. Tell the user what happened rather than waiting on a failed or stalled subagent.
+- **Waiting:** Keep working while subagents run, and check silent ones between chunks of work. If nothing else remains, set at most one 30-minute watchdog, tell the user what is still running and end the turn. Prefer the automations API. Otherwise, use a detached `setsid` loop that sends a watchdog prompt every 30 minutes tagged `SUBAGENT-WATCHDOG-<sessionID>` so sessions stay separate. Stop it once all subagents have reported.
+
+### Engineering QA
+
+Call `engineering-qa` by name. In autonomous mode, run the automatic review after implementation and your own tests. In collaborative mode, run it only when the user names it.
+
+- Skip automatic reviews for changes limited to comments, formatting, a rename or documentation. For a check-only request, run one review without making fixes.
+- Include the requirement, location, diff, how to run the checks and open the UI, and anything off-limits. On `CLARIFY`, resend the complete brief without counting a round.
+- On `FAIL`, fix the findings and request another review only if the task includes fixes. Stop after three review rounds at most and report any unresolved findings. On `BLOCKED`, stop and report what could not be verified.
+
+### Research writer
+
+Invoke `research-writer` when a document needs to explain the project's contribution and the challenge it addresses. Skip API documentation, implementation notes and wording-only edits.
+
+- Give it the project's context and goals, the audience and purpose, the evidence and where to find it, any existing draft, and the constraints.
+- If `good-story` is installed, have it use the skill before drafting.
+- Incorporate its feedback and request one more review if substantial problems remain.
+
+Do not claim a review that did not happen.

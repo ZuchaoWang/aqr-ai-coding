@@ -1,6 +1,6 @@
 # Agents: engineering-qa and research-writer
 
-This design replaces the `acceptance` agent with `engineering-qa`, an independent review that runs by itself in autonomous mode. It adds `research-writer`, which finds the story of a project before it writes a substantial document, and a short delegation rule for the primary agent in the global `AGENTS.md`. It also recommends the `good-story` skill. The agent files name no skill, so each agent works on its own. Appendices A to D hold the full text of the agent files and of the two sections of `configs/AGENTS.md` that this change writes.
+This design replaces the `acceptance` agent with `engineering-qa`, an independent review that runs by itself in autonomous mode. It adds `research-writer`, which finds the story of a project before it writes a substantial document, and a short delegation rule for the primary agent in the global `AGENTS.md`. It also recommends the `good-story` skill. The agent files name no skill, so each agent works on its own. Appendices A to C hold the full text of both agent files and the "Delegation" section of `configs/AGENTS.md`.
 
 ## 1. Problem
 
@@ -77,10 +77,10 @@ This design replaces the `acceptance` agent with `engineering-qa`, an independen
 - `engineering-qa` has `mode: subagent`, `hidden: true` and an `edit` deny. Its text is the user's draft with these changes. There is no `temperature`. It returns `CLARIFY` when the brief has no requirement or no location, and that costs no round. It stops any server it started. One sentence makes the corner-case rule explicit: an exotic input, such as a NaN key or a price of 10^400, is a Medium or Low finding and does not fail the review. A `BLOCKED` review ends the review: the primary agent reports what could not be verified and does not ask again, because the same conditions give the same answer. Its text also says to run the tests that cover the change when they exist, where the draft said "when appropriate". The rest stays as drafted: the six dimensions, the four severities, the output format, and `PASS` when no Critical or High finding is open and every essential requirement is met. The headings follow the repo's convention, one title and numbered sections, and the wording is the user's.
 - `research-writer` has `mode: subagent` and is visible, so its description is in the catalog and triggers the launch. It keeps the default permissions, because it writes documents. Its text is the user's draft as it stands, apart from the frontmatter, the headings, one sentence on refining an existing document and one bullet on a figure's basis. There is no `temperature`.
 - "Delegation" replaces "Acceptance check" in `configs/AGENTS.md`. It tells the primary agent how to call `engineering-qa` by name, how to handle each mode and check-only requests, and what to put in each brief. Appendix B has the text.
-- One sentence joins the "Tool Usage Guide" of the same file, the part that names the other skills: "For writing, use the `good-story`, `zh-tech-writing` and `talk-like-a-human` skills — **if installed**." The three are listed in `skills/recommended.md`. On the host today two of them are installed; `good-story` comes with the sync.
+- The "Writing" subsection of the "Tool Usage Guide" names `good-story`, `zh-tech-writing` and `talk-like-a-human` and says to use the relevant skills if installed. All three are listed in `skills/recommended.md`.
 - The paragraph "For images" leaves the "Tool Usage Guide", removed by the user on 2026-12-01 and confirmed the same day.
-- "Delegation" and "Task decomposition" each state that they apply only to the primary agent. Appendix D has the text of "Task decomposition".
-- In the section "Git workflow" two sentences change: the default branch is merged into only when the user explicitly asks (2026-12-01, the user). Committing to it directly stays forbidden.
+- "Delegation" comes last, after the instructions shared by all agents, because it applies only to the primary agent. Its "Dispatch and follow-up" subsection covers how to split work, brief subagents and handle their reports.
+- "Git workflow" allows a merge into the default branch only at the user's explicit request. Direct commits to it remain forbidden in code projects.
 - The QA part keeps the user's four lines. `engineering-qa` is an independent reviewer and not an implementer. When fixing is part of the task, on `FAIL` the primary agent addresses the findings and asks for another review; a check the user asked for on its own ends with the report. It stops after at most 3 rounds and reports any unresolved finding. A change limited to comments, formatting, a rename or documentation gets no review; any change in behavior does, however small the diff. On `CLARIFY` the primary agent sends the complete brief, at no cost to the rounds; on `BLOCKED` it stops and reports.
 - The writing part keeps the criteria for delegation, the brief and the follow-up. The writer's frontmatter lists the document types and sets the priority of substance over wording.
 - One line of the rule names `good-story`: the writer finds the story with that skill before it drafts. This is the only place a skill is named, and it is there because the user wants the skill used before reports and presentations, not as proofreading at the end. The writer's own text carries the same method, so without the skill the line costs nothing.
@@ -92,8 +92,8 @@ This design replaces the `acceptance` agent with `engineering-qa`, an independen
 
 - Three additions of 2026-12-01, from the user during execution. `engineering-qa` checks that the documentation is clear and consistent with the code, as a sixth dimension, 2.6. `research-writer` refines existing documents as well as writing new ones, and its trigger names introductions, which the Goal already named and the rule had left out; run 4 showed that the list is read as exhaustive. The section "Delegation" says that the two are additional agents beside the built-in subagents, because the first text read as if they were the only two. The first paragraph of the QA part says that the review runs automatically only in autonomous mode and that in collaborative mode the user names it; the trigger itself stands in the first bullet, which begins with "In autonomous mode". The earlier text stated the trigger without the mode and read as a general rule.
 - Decisions after the final review, 2026-12-01, by the user. The automatic review follows any change in behavior, however small the diff, except a change limited to comments, formatting, a rename or documentation; run 2 had shown that "substantial" was read as size. `engineering-qa` runs the tests that cover the change when they exist. `CLARIFY` costs no round, and `BLOCKED` ends the review. `research-writer` writes documents and does not search for papers: the user first asked for literature reviews in its text and then took them out, because the search for papers is done by `explore` or `general` and the writer only writes. Two decisions of the same hour: the fix-and-review loop applies only when fixing is part of the task, and the writer keeps each figure's basis as the sources state it. The three writing skills, `good-story`, `zh-tech-writing` and `talk-like-a-human`, are named in the "Tool Usage Guide", to be used when they are installed, and the Delegation bullet names `good-story` only when it is installed. The exemption in the writer's trigger is a rewording, where it was a typo fix. The trigger then took "such as" before its list, because run 4 had shown the list was read as complete, and it names its test: a document that has to say what the work contributes and which challenge it addresses goes to the writer. API documentation and implementation notes do not. "For external readers" left the rule, the README and the Goal, by the user: the high-level thinking about contribution and challenge is what needs the writer, not an external reader.
-- Condensation, 2026-12-01: each section states its own scope. "Delegation" leaves descriptions, review criteria and document examples to the agents' frontmatter and keeps the primary agent's instructions.
-- Git workflow, 2026-12-01, by the user: nothing is merged into the default branch automatically; a merge is allowed when the user explicitly asks. Two sentences carry it.
+- Condensation, 2026-12-01: "Delegation" leaves descriptions, review criteria and document examples to the agents' frontmatter. It includes the former "Task decomposition" rules under "Dispatch and follow-up", before the agent-specific instructions.
+- Git workflow, 2026-12-01, by the user: nothing is merged into the default branch automatically; a merge is allowed when the user explicitly asks.
 
 ## 7. What the change touches
 
@@ -377,22 +377,31 @@ Your final output is a review report for the calling agent. The primary agent is
 ```markdown
 ## Delegation
 
-Primary agent only. `engineering-qa` and `research-writer` are additional agents alongside built-in subagents such as `explore` and `general`.
+Primary agent only. `engineering-qa` and `research-writer` are available alongside built-in subagents such as `explore` and `general`.
+
+### Dispatch and follow-up
+
+Split complex tasks into subtasks and delegate them. Keep design decisions and final verification in the main conversation.
+
+- **Dispatch:** Run up to five independent subtasks in parallel. Run dependent tasks in order. If parallel subtasks use the same repository, give each a separate Git worktree and follow [Git workflow](#git-workflow) when merging. Give each subagent its scope and a stop rule: stop and report partial progress if a step hangs or several calls make no progress.
+- **Reports:** Ask each subagent to end its report with what it completed, what remains and which files it touched. Read each report when notified and verify the work.
+- **Recovery:** An error or a truncated or missing report means the subagent did not finish. Follow up with silent or failed subagents by session ID before starting new work. If a subagent is unreachable, delegate a smaller task or finish the work yourself. Tell the user what happened rather than waiting on a failed or stalled subagent.
+- **Waiting:** Keep working while subagents run, and check silent ones between chunks of work. If nothing else remains, set at most one 30-minute watchdog, tell the user what is still running and end the turn. Prefer the automations API. Otherwise, use a detached `setsid` loop that sends a watchdog prompt every 30 minutes tagged `SUBAGENT-WATCHDOG-<sessionID>` so sessions stay separate. Stop it once all subagents have reported.
 
 ### Engineering QA
 
-Call `engineering-qa` by name. In autonomous mode, run automatic reviews after implementation and your own tests. In collaborative mode, invoke it only when the user names it.
+Call `engineering-qa` by name. In autonomous mode, run the automatic review after implementation and your own tests. In collaborative mode, run it only when the user names it.
 
-- Skip automatic reviews for changes limited to comments, formatting, a rename or documentation. If the user asks only for a check, review once and fix nothing.
-- Give it the requirement, where the work is and the diff, how to run the checks and open the UI, and anything off-limits. Without the requirement or the location it returns `CLARIFY`; send the complete brief then, which costs no round.
-- On `FAIL`, when fixing is part of the task, address the findings and request another review; stop after at most 3 rounds and report any unresolved findings. On `BLOCKED`, stop and report what could not be verified.
+- Skip automatic reviews for changes limited to comments, formatting, a rename or documentation. For a check-only request, run one review without making fixes.
+- Include the requirement, location, diff, how to run the checks and open the UI, and anything off-limits. On `CLARIFY`, resend the complete brief without counting a round.
+- On `FAIL`, fix the findings and request another review only if the task includes fixes. Stop after three review rounds at most and report any unresolved findings. On `BLOCKED`, stop and report what could not be verified.
 
 ### Research writer
 
-Invoke `research-writer` when a document needs to explain what the project contributes and which challenge it addresses. Skip API documentation, implementation notes and wording-only edits.
+Invoke `research-writer` when a document needs to explain the project's contribution and the challenge it addresses. Skip API documentation, implementation notes and wording-only edits.
 
-- Give it the context and objectives, the audience and purpose, the evidence and where it is, the draft if there is one, and the constraints.
-- Have it find the story with the `good-story` skill, if it is installed, before it drafts.
+- Give it the project's context and goals, the audience and purpose, the evidence and where to find it, any existing draft, and the constraints.
+- If `good-story` is installed, have it use the skill before drafting.
 - Incorporate its feedback and request one more review if substantial problems remain.
 
 Do not claim a review that did not happen.
@@ -599,20 +608,4 @@ When revising an existing document, preserve its intended purpose and important 
 - Do not endlessly rewrite satisfactory content.
 
 Your goal is to produce writing that communicates the actual project clearly and convincingly.
-```
-
-## Appendix D: the section Task decomposition of configs/AGENTS.md
-
-```markdown
-## Task decomposition
-
-Primary agent only.
-
-Split a complex task into subtasks and delegate each to a subagent, rather than doing everything in the main conversation.
-
-- **Dispatching** — run independent subtasks in parallel, at most 5 at a time; serialize only real dependencies. Give each its own git worktree when they share a repo (merge per "Git workflow"). Brief each one fully, with the expected scope and a stop rule: a hung step or several calls without progress means stop and report partial status. Keep design decisions and final verification in the main conversation.
-- **Reporting** — each report ends with a status line: what was completed, what remains, files touched.
-- **Checkpoints** — on every `<subagent>` notification, read the report and verify the work was done; an error, or a truncated or missing report, means the subagent died. Ping a silent child by sessionID, or re-dispatch it, before new work starts.
-- **Recovery** — when a subagent dies or stalls, act at once: follow up with its sessionID, re-dispatch a smaller task, or absorb the work into the main conversation, and tell the user. Never acknowledge a failure and keep waiting.
-- **Waiting** — work on your own remaining tasks while children run, and check silent ones between chunks. With nothing left to do, set one self-killing 30-minute watchdog so a hung child cannot freeze the task, say what is still running, and end the turn. Use the automations API if the build has it; otherwise a detached `setsid` loop that posts a watchdog prompt every 30 minutes, tagged with the session id (`SUBAGENT-WATCHDOG-<sessionID>`) so parallel sessions do not interfere. Kill it once every child has reported.
 ```
