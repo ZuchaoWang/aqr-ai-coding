@@ -1,6 +1,6 @@
 # aqr-ai-coding
 
-Custom AI-coding skills and a read-only `review` subagent. Install only the items you need, at user or project scope.
+Custom AI-coding skills and a read-only `acceptance` subagent. Install only the items you need, at user or project scope.
 
 ## Skills
 
@@ -15,7 +15,7 @@ All five skills are doc only — no executable code. `aqr-cleanup` is manual-onl
 
 ## Agents
 
-[`review`](agents/review.md) uses the model configured in `OC_BIG_MODEL` to review specifications and implementation plans before work begins, the complete user request after inline or delegated implementation, and work the user explicitly asks it to review. It does not replace intermediate task reviewers. It reports findings without drafting or editing; the primary agent decides how to act on them.
+[`acceptance`](agents/acceptance.md) checks finished work against the complete request and the primary agent’s report. It uses `OC_BIG_MODEL` and runs at the end of autonomous coding work or when the user explicitly requests an acceptance check. It reports a verdict without editing. See the [acceptance check rules](configs/AGENTS.md#acceptance-check).
 
 ## Layout
 
@@ -40,7 +40,7 @@ Copy the item verbatim into the host's location:
 <project>/.opencode/agents/<agent-name>.md    # agents, project scope
 ```
 
-To install `review`, include its model entry from `configs/opencode.json` and set `OC_BIG_MODEL` in the OpenCode server's environment. When syncing a previous installation, remove any retired agent definitions and model entries. The live configuration holds copies, so repository changes do not update it automatically.
+To install `acceptance`, include its model entry from `configs/opencode.json` and its dispatch rules from `configs/AGENTS.md`. Set `OC_BIG_MODEL` in the OpenCode server’s environment. When syncing a previous installation, remove any retired agent definitions and model entries. The live configuration holds copies, so repository changes do not update it automatically.
 
 `opencode.json` references `~/.config/opencode/machine.md` for machine-specific instructions. That file is intentionally outside this repo — each machine keeps its own, and OpenCode silently skips it when absent.
 

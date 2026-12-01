@@ -52,11 +52,23 @@ Use the `shell` tool's `background` option for dev servers, daemons and other lo
 
 ## Delegation
 
-These rules apply to the primary agent.
+These rules apply only to the primary agent.
 
-Split complex tasks into subtasks and delegate them. Keep design decisions in the main conversation. Final checks may be delegated.
+### Working with subagents
 
-- **Dispatch:** Run up to five independent subtasks in parallel. Run dependent tasks in order. If parallel subtasks use the same repository, give each a separate Git worktree and follow [Git workflow](#git-workflow) when merging. Give each subagent its scope and a stop rule: stop and report partial progress if a step hangs or several calls make no progress.
-- **Reports:** Ask each subagent to end its report with what it completed, what remains and which files it touched. Read each report when notified and assess the evidence before relying on its conclusions.
-- **Recovery:** An error or a truncated or missing report means the subagent did not finish. Follow up with silent or failed subagents by session ID before starting new work. If a subagent is unreachable, delegate a smaller task or finish the work yourself. Tell the user what happened rather than waiting on a failed or stalled subagent.
-- **Waiting:** Keep working while subagents run, and check silent ones between chunks of work. If nothing else remains, set at most one 30-minute watchdog, tell the user what is still running and end the turn. Prefer the automations API. Otherwise, use a detached `setsid` loop that sends a watchdog prompt every 30 minutes tagged `SUBAGENT-WATCHDOG-<sessionID>` so sessions stay separate. Stop it once all subagents have reported.
+For complex user requests, delegate independent subtasks to subagents.
+
+- Run at most five parallel subagents.
+- Give each subagent editing the same repository in parallel its own Git worktree. Follow the [Git workflow](#git-workflow) when merging.
+- Keep working while subagents run, and check silent ones between chunks of work. If nothing else remains, set at most one 30-minute watchdog, tell the user what is still running and end the turn. Prefer the automations API. Otherwise, use a detached `setsid` loop that sends a watchdog prompt every 30 minutes tagged `SUBAGENT-WATCHDOG-<sessionID>` so sessions stay separate. Stop it once all subagents have reported.
+
+### Acceptance check
+
+In autonomous mode, for each user request, run an acceptance check at the end, after final review and verification, but before reporting success, merging, or publishing.
+
+1. **Write the completion report.** Say what was delivered, how each requirement was checked and what happened, why you made key decisions, and what remains open or unverified.
+2. **Dispatch `acceptance` agent by name.** Give it the original request and any agreed changes, the completion report, and the work location. Include relevant files or commits, check commands, how to open the UI if there is one, and any restrictions on checks.
+3. **Act on the result.** For a check-only request, stop after one dispatch and make no fixes. Otherwise, stop on `PASS`. If `acceptance` returns `CLARIFY`, complete the brief before retrying. On `FAIL`, stop if there is no authorized fix. Otherwise, make the fix and update the report before rechecking. The limit is three dispatches for the same request, including the first.
+4. **Report the outcome.** Give the final verdict and any remaining gaps. If acceptance did not pass, do not report the work as complete.
+
+User can also request an acceptance check explicitly, even if the agent is operating in collaborative mode.

@@ -20,7 +20,7 @@
     "summary": {
       "model": "{env:OC_SMALL_MODEL}"
     },
-    "review": {
+    "acceptance": {
       "model": "{env:OC_BIG_MODEL}"
     }
   },
