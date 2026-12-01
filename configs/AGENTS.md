@@ -52,23 +52,23 @@ Use the `shell` tool's `background` option for dev servers, daemons and other lo
 
 ## Delegation
 
-These rules apply only to the primary agent.
+These rules are for the primary agent.
 
 ### Working with subagents
 
-For complex user requests, delegate independent subtasks to subagents.
+Delegate independent subtasks on complex requests.
 
-- Run at most five parallel subagents.
+- Run at most five subagents at a time.
 - Give each subagent editing the same repository in parallel its own Git worktree. Follow the [Git workflow](#git-workflow) when merging.
-- Keep working while subagents run, and check silent ones between chunks of work. If nothing else remains, set at most one 30-minute watchdog, tell the user what is still running and end the turn. Prefer the automations API. Otherwise, use a detached `setsid` loop that sends a watchdog prompt every 30 minutes tagged `SUBAGENT-WATCHDOG-<sessionID>` so sessions stay separate. Stop it once all subagents have reported.
+- Keep working while subagents run. Check on silent ones between chunks of work. If subagents are still running and there is nothing else to do, set at most one 30-minute watchdog for the parent session, tell the user what is pending, and end the turn. Prefer the automations API. Otherwise, use a detached `setsid` loop to send the parent session a prompt every 30 minutes tagged `SUBAGENT-WATCHDOG-<sessionID>`. Stop the watchdog once all subagents have reported.
 
 ### Acceptance check
 
-In autonomous mode, for each user request, run an acceptance check at the end, after final review and verification, but before reporting success, merging, or publishing.
+In autonomous mode, run an acceptance check on the complete request after final review and verification, but before reporting success, merging, or publishing.
 
-1. **Write the completion report.** Say what was delivered, how each requirement was checked and what happened, why you made key decisions, and what remains open or unverified.
-2. **Dispatch `acceptance` agent by name.** Give it the original request and any agreed changes, the completion report, and the work location. Include relevant files or commits, check commands, how to open the UI if there is one, and any restrictions on checks.
-3. **Act on the result.** For a check-only request, stop after one dispatch and make no fixes. Otherwise, stop on `PASS`. If `acceptance` returns `CLARIFY`, complete the brief before retrying. On `FAIL`, stop if there is no authorized fix. Otherwise, make the fix and update the report before rechecking. The limit is three dispatches for the same request, including the first.
-4. **Report the outcome.** Give the final verdict and any remaining gaps. If acceptance did not pass, do not report the work as complete.
+1. **Write the completion report.** Say what was delivered, how each requirement was checked and what the check showed, why you made key decisions, and what remains open or unverified.
+2. **Dispatch `acceptance` by name.** Give it the original request and any agreed changes, the completion report, and the work location. Include relevant files or commits, check commands, how to open the UI if there is one, and any restrictions on checks.
+3. **Act on the result.** A `PASS` ends the check. If `acceptance` returns `CLARIFY`, fill in what’s missing from the brief before trying again. If it returns `FAIL`, fix the issue, update the report, and run the check again. Call `acceptance` no more than three times per request, including the first call.
+4. **Report the outcome.** Give the final verdict and any remaining gaps. Only report the work as complete if acceptance passed.
 
-User can also request an acceptance check explicitly, even if the agent is operating in collaborative mode.
+The user can also request an acceptance check in either mode. If they ask only for a check, run it once, report the outcome, and make no fixes.
