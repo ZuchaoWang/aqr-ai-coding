@@ -1,6 +1,6 @@
 # aqr-ai-coding
 
-Custom AI-coding skills and agents — three pattern skills (code patterns, design system, doc patterns), one cross-cutting working-principles skill, one manual-only cleanup skill, and two specialized subagents: an independent QA reviewer and a research writer. Source repository — install by copying the relevant directory into the host's skills or agents location (user or project scope), then point the agent at it from the project's `AGENTS.md`. Universal-floor items typically go at user scope; taste-based items at project scope, only in projects that want them.
+Custom AI-coding skills and a read-only `review` subagent. Install only the items you need, at user or project scope.
 
 ## Skills
 
@@ -15,13 +15,7 @@ All five skills are doc only — no executable code. `aqr-cleanup` is manual-onl
 
 ## Agents
 
-Two additional subagents, installed into the host's agents location beside its built-in ones. The primary agent invokes a visible agent when its `description` matches the task. A hidden agent is launched by name, when the rule in `configs/AGENTS.md` says so.
-
-- `engineering-qa` — Independent review of finished work against the requirement: the user's words, or the spec or design document that holds it. It reads the implementation, the diff, the tests and the documentation, runs what it can, checks that the documentation is clear and consistent with the code, reports findings by severity, and ends with `PASS`, `FAIL` or `BLOCKED`. It does not fix anything and does not edit. Hidden from the subagent catalog. The primary agent runs it by itself in autonomous mode, after any change in behavior and at most 3 rounds, and launches it in collaborative mode only when the user names it.
-
-- `research-writer` — Writes and refines documents that say what the work contributes and which challenge it addresses, new or existing: research presentations, technical reports, research summaries, project proposals, project descriptions and introductions. It reads the project's sources, works out the problem, the central idea, the contributions and the evidence, and builds the narrative before it drafts. Visible in the subagent catalog; the primary agent delegates when such a document is created, revised or refined.
-
-Both take the model of `OC_BIG_MODEL`, set in `configs/opencode.json`. The rule for the primary agent is in `configs/AGENTS.md`, section "Delegation".
+[`review`](agents/review.md) uses the model configured in `OC_BIG_MODEL` to independently review code and documentation when the user or an active workflow requests it. It reports findings without drafting or editing. The primary agent decides how to act on the findings.
 
 ## Layout
 
@@ -46,7 +40,7 @@ Copy the item verbatim into the host's location:
 <project>/.opencode/agents/<agent-name>.md    # agents, project scope
 ```
 
-The host reads each file's frontmatter to decide when to invoke; nothing else needs configuration, except for the hidden `engineering-qa` agent: it also needs its launch rule, the section "Delegation" in `configs/AGENTS.md`. The two subagents take their model from `OC_BIG_MODEL`, so the server's environment must hold that variable. After changing this repo, re-copy changed items into `~/.config/opencode/` — the live config holds copies, not symlinks — and remove a file there when it is removed here.
+To install `review`, include its model entry from `configs/opencode.json` and set `OC_BIG_MODEL` in the OpenCode server's environment. When syncing a previous installation, remove any retired agent definitions and model entries. The live configuration holds copies, so repository changes do not update it automatically.
 
 `opencode.json` references `~/.config/opencode/machine.md` for machine-specific instructions. That file is intentionally outside this repo — each machine keeps its own, and OpenCode silently skips it when absent.
 

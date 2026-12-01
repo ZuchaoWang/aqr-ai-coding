@@ -11,8 +11,8 @@ Skills and agents in this repository ship documentation only, not executable cod
 ## Design principles
 
 - **Keep definitions portable.** Skill and agent files must not name this repository or assume its layout or install paths. A skill may link to reference files within its own directory.
-- **Keep definitions independent.** Skills and agents must not name, invoke, or depend on one another. `AGENTS.md` may name both and say when to use them together. Put rules for the primary agent in `configs/AGENTS.md`, not in a subagent definition.
-- **Separate selection from instructions.** Use frontmatter to say what the skill or agent is for and when to choose it. Use the body to say what to do and what to return. Dispatch rules may add mode, brief, and follow-up requirements without repeating the description.
+- **Keep definitions independent.** Skills and agents must not name, invoke, or depend on one another. `AGENTS.md` may name both and say when to use them together. Put shared rules for the primary agent in `configs/AGENTS.md`.
+- **Separate selection from instructions.** Use frontmatter to say what the skill or agent is for and when to choose it. An agent's description can also state limits specific to its dispatch or follow-up. Use the body to say what to do and what to return.
 - **Configure models outside agent files.** Set `agents.<name>.model` in `configs/opencode.json` using an environment reference such as `{env:OC_BIG_MODEL}`. Do not set `model:` or pin a provider or model ID in an agent file.
 - **Limit permissions to the task.** A reviewer that only reports findings should not have file-editing tools. If it can use a shell, its instructions must also forbid writing through the shell.
 

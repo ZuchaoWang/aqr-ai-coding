@@ -52,31 +52,11 @@ Use the `shell` tool's `background` option for dev servers, daemons and other lo
 
 ## Delegation
 
-Primary agent only. `engineering-qa` and `research-writer` are available alongside built-in subagents such as `explore` and `general`.
+These rules apply to the primary agent.
 
-### Dispatch and follow-up
-
-Split complex tasks into subtasks and delegate them. Keep design decisions and final verification in the main conversation.
+Split complex tasks into subtasks and delegate them. Keep design decisions in the main conversation. Final checks may be delegated.
 
 - **Dispatch:** Run up to five independent subtasks in parallel. Run dependent tasks in order. If parallel subtasks use the same repository, give each a separate Git worktree and follow [Git workflow](#git-workflow) when merging. Give each subagent its scope and a stop rule: stop and report partial progress if a step hangs or several calls make no progress.
-- **Reports:** Ask each subagent to end its report with what it completed, what remains and which files it touched. Read each report when notified and verify the work.
+- **Reports:** Ask each subagent to end its report with what it completed, what remains and which files it touched. Read each report when notified and assess the evidence before relying on its conclusions.
 - **Recovery:** An error or a truncated or missing report means the subagent did not finish. Follow up with silent or failed subagents by session ID before starting new work. If a subagent is unreachable, delegate a smaller task or finish the work yourself. Tell the user what happened rather than waiting on a failed or stalled subagent.
 - **Waiting:** Keep working while subagents run, and check silent ones between chunks of work. If nothing else remains, set at most one 30-minute watchdog, tell the user what is still running and end the turn. Prefer the automations API. Otherwise, use a detached `setsid` loop that sends a watchdog prompt every 30 minutes tagged `SUBAGENT-WATCHDOG-<sessionID>` so sessions stay separate. Stop it once all subagents have reported.
-
-### Engineering QA
-
-Call `engineering-qa` by name. In autonomous mode, run the automatic review after implementation and your own tests. In collaborative mode, run it only when the user names it.
-
-- Skip automatic reviews for changes limited to comments, formatting, a rename or documentation. For a check-only request, run one review without making fixes.
-- Include the requirement, location, diff, how to run the checks and open the UI, and anything off-limits. On `CLARIFY`, resend the complete brief without counting a round.
-- On `FAIL`, fix the findings and request another review only if the task includes fixes. Stop after three review rounds at most and report any unresolved findings. On `BLOCKED`, stop and report what could not be verified.
-
-### Research writer
-
-Invoke `research-writer` when a document needs to explain the project's contribution and the challenge it addresses. Skip API documentation, implementation notes and wording-only edits.
-
-- Give it the project's context and goals, the audience and purpose, the evidence and where to find it, any existing draft, and the constraints.
-- If `good-story` is installed, have it use the skill before drafting.
-- Incorporate its feedback and request one more review if substantial problems remain.
-
-Do not claim a review that did not happen.
