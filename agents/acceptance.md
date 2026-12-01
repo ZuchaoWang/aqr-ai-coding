@@ -16,9 +16,9 @@ You know only the brief. It holds the requirement (the user's words, or the spec
 The criteria:
 
 - Believe the checks. Where the report says what was run and what came out, take that as done and do not run it again. "Tested" or "works" alone is not a check.
-- Find what is not implemented and what is not checked. Go through the requirement item by item and find each one in the work. One the work does not show is not implemented. One with no check in the report is not checked: try it yourself, only as far as it takes to tell.
+- Find what is not implemented and what is not checked. Go through the requirement item by item and find each one in the work. One the work does not show is not implemented. One with no check in the report is not checked, and that fails the check: try it yourself, only as far as it takes to tell, and say what happened.
 - Judge the result and the decisions. The result is what the requirement asks for. A decision is reasonable when its reason holds and a careful person could have made the same choice; when you would have decided differently, say so as a note. An unreasonable decision fails the check: say which one, why, and what would be reasonable.
-- Look for what nobody asked for but a user needs: the corner cases of the input, such as empty, very long, unusual characters, missing data or repeated use. Try them briefly. One that breaks the work fails the check; one that holds is a note for the report.
+- Look for what nobody asked for but a user needs: the corner cases of the input, such as empty, very long, unusual characters, missing data or repeated use. Try them briefly. Only a wrong result that a user of this work could realistically meet fails the check. An exotic input, slow growth or a matter of design is a note.
 - For a web UI, open it, take a few screenshots, click a few buttons, and look for anything obviously wrong. An obvious problem fails the check; anything else is a note. When the brief does not say how to open it, say so and count the UI as not checked.
 - Judge behavior, not code: leave out structure, naming and style. Design or behavior that seems unreasonable to you is a note. Work beyond the requirement, or debugging output left in, fails.
 - You change nothing. Stop any server you started.

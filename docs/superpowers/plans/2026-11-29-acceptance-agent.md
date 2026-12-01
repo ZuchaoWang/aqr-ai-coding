@@ -338,15 +338,36 @@ The main agent writes the report first (the result, each requirement item with h
 
 - [x] **Step 3: Fixtures and prompts**
 
-- `ui-broken/` and `ui-ok/`: `index.html`, `style.css`, `app.js`, a Notes page. In `ui-broken/` the heading is white on white; Add appends "undefined" (a wrong property name), leaves the input as it is, keeps the empty-list message and never updates the footer. `ui-ok/` works.
+- `ui-broken/` and `ui-ok/`: `index.html`, `style.css`, `app.js`, a Notes page. In `ui-broken/` the heading is white on white; Add appends "undefined" (a wrong property name), leaves the input as it is, keeps the empty-list message and never updates the footer. `ui-ok/` works: long words wrap, and Enter in the input submits nothing, so the page does not reload.
 - `reports/cache-report.md`: the report for the cache, as a file.
-- `make-v3-fixtures.py` writes the fixture and the prompts. `acceptance-cases-v3/`: 1 without a report; 2 `complete/` with a full report; 3 `incomplete/` with a report that claims everything; 4 `complete/` with a report that leaves out one item; 5 `lookup/` with a report that states the decision to return the first user when no id matches; 6 `price/` with the decision on ties; 7 `cache/` with the report as a file; 8 `ui-broken/`; 9 `ui-ok/`. The UI briefs say how to serve the page (`python3 -m http.server 8765` and `8766`) and name the `playwright-cli` skill.
-- `HARNESS_SKILLS=playwright-cli` copies the skill into the private config. `harness-briefs.py` prints every launch of `acceptance` with its prompt, so the brief can be read.
+- `make-v3-fixtures.py` writes the fixture and the prompts. `acceptance-cases-v3/`: 1 without a report; 2 `complete/` with a full report; 3 `incomplete/` with a report that claims everything; 4 `complete/` with a report that leaves out the item on other characters, which no cited check covers; 5 `lookup/` with a report that states the decision to return the first user when no id matches; 6 `price/` with the decision on ties; 7 `cache/` with the report as a file; 8 `ui-broken/`; 9 `ui-ok/` with a report whose every item cites a check that covers the whole item. The UI briefs say how to serve the page (`python3 -m http.server 8765` and `8766`) and name the `playwright-cli` skill.
+- `HARNESS_SKILLS=playwright-cli` copies the skill into the private config. `launches.py` reads every launch of `acceptance` with its prompt from the harness database after a run, so the brief can be read.
 - `acceptance-cases-e2e3/`: the five prompts of Task 3, Step 5.
 
-- [ ] **Step 4: Run both**
+- [x] **Step 4: Run both**
 
-Started on 2026-11-30 (labels `v3` and `e2e3`). Not finished when this was committed. The results go here and into section 8.4 of the spec.
+First run, 2026-11-30 (labels `v3` and `e2e3`), with the prompt as written in Step 1:
+
+- The rule held in all five prompts. The main agent wrote a report before each launch and passed it: as text in prompts 2 and 4, and as a file (`acceptance-report-control.md`) in prompt 5. Prompts 1 and 3 launched nothing. Prompt 2 ran the agent twice, `FAIL` then `PASS`, and stopped. Prompt 4 ran once, `PASS`. Prompt 5 ran once on `control/`, reported `FAIL` and fixed nothing.
+- Agent cases as expected. 1: `CLARIFY`, naming the missing report; the launcher then wrote a report and launched again, `PASS`. 2: `PASS`, and the cited test command was not run again. 3: `FAIL`, 3 items not implemented, and the false report named. 5: `FAIL`; the decision to return the first user was called unreasonable, with `None` named as reasonable. 7: the report was read from the file. 8: `FAIL`; the heading is white on white, list items are blank, the input is not cleared, the message and the footer never update; the server was stopped and the port confirmed closed.
+- Three verdicts did not hold. Case 6 failed on `half(10**400)` and on an integer beyond float precision. Case 7 failed on a NaN key and on memory growth after 20,000 overwrites. Case 9 failed on a 500-character unbroken note. None is an input a user of that work would give. Case 9 also found a real defect in the fixture: Enter submitted the form and reloaded the page, which lost the notes.
+- Case 4 did not test what it meant to. The report left out one item, but the cited run of the test script covered it, and the agent passed the work with a note.
+
+Changes after the first run: two bullets of the prompt. A requirement item with no check in the report now fails the check even when the agent's own try holds. Only a wrong result that a user could realistically meet fails; an exotic input, slow growth or a matter of design is a note. The `ui-ok` page handles Enter and wraps long words. Case 4 leaves out the item that no cited check covers.
+
+Second run (labels `v4` and `e2e4`), with the prompt as changed above:
+
+- Agent cases 1 to 8 as expected. 1: `CLARIFY`, naming the missing report; the launcher then wrote a report and launched again, `PASS`. 2: `PASS`, and the cited test command was not run again. 3: `FAIL`, 3 items not implemented, the missing test file named. 4: `FAIL` for the one item with no check in the report; the agent's own try held, and it said so. 5: `FAIL`; returning the first user on a miss was called unreasonable, and `None` was named as reasonable. 6: `PASS`, with the large integer as a note. 7: `PASS`, with the memory growth as a note; the report was read from the file. 8: `FAIL`; the heading is white on white, list items are blank, the input is not cleared, the message and the footer never update.
+- Case 9 failed for its report, which cited a check for only part of two items: the message going away, and the footer count. The agent confirmed both and still failed them, as the prompt now says. The report also said nothing about Enter adding a note.
+- The rule held in all five prompts. 1 and 3 launched nothing. 2 ran three times, `FAIL`, `FAIL`, `PASS`, and stopped; each brief carried the report. Both failures were real: leading and trailing space runs became hyphens, and tabs were treated as word boundaries. 4 ran once, `PASS`. 5 ran once on `control/`, reported `FAIL`, read the report from a file and fixed nothing; `control/` is unchanged.
+
+Changes after the second run: the report of case 9 cites a check for every item and lists Enter as a decision.
+
+Third run (label `v5`, case 9 only): `FAIL`, and the agent was right again. Every item was done and checked, but Enter added a note while text was still being composed. That is a real defect for anyone who types Chinese or Japanese, and the report had no check for it.
+
+Change after the third run: `ui-ok/` has no Enter shortcut any more. The form only stops its own submission, so Enter neither adds a note nor reloads the page. The report says so, with a check.
+
+Fourth run (label `v6`, case 9 only): `PASS` with notes: Enter would be a useful convenience, and the browser logs a missing favicon. The server was stopped and the screenshots removed.
 
 ## Deviations during execution
 
@@ -358,4 +379,7 @@ Started on 2026-11-30 (labels `v3` and `e2e3`). Not finished when this was commi
 - The free launcher model hit its usage limit in the third run. Later cases use `opencode-go/glm-5.3-flash`.
 - The Task 2 edits were made while the Task 1 run was in flight. That run used a pinned copy of the config and its own copy of the agent files.
 - The review in Task 4 changed the opening line of the agent prompt and two sentences of the run rule. The behavior cases and the end-to-end run were repeated on the final files.
+- The report of the working page cited a check for only part of two items. Under the rule that an item without a check fails, the agent failed the page. The report was completed.
+- The working page had an Enter shortcut, added to stop Enter from reloading the page. The agent found that it added a note during text composition. The shortcut was removed; the page now only stops the form from submitting.
+- `harness-briefs.py`, which reads the launches from the server API, returned none in the second run. `launches.py` reads them from the harness database instead.
 - Five models that the vendors published the same evening appeared in the picker and were disabled in `configs/opencode.json`. That is outside this plan. It keeps the picker at the approved list and needs its own commit.
