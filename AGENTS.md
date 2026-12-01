@@ -45,7 +45,7 @@ permissions:
 ---
 ```
 
-`mode: subagent` runs the agent as an isolated subagent dispatched by the host. An `effect: deny` rule on the `edit` action makes it read-only. A manual-only agent adds `hidden: true` and sets its `model:` in the same frontmatter, as `agents/acceptance.md` does.
+`mode: subagent` runs the agent as an isolated subagent dispatched by the host. An `effect: deny` rule on the `edit` action takes away the agent's file-editing tools. Its shell is not restricted, so read-only also rests on its text. An agent that the primary agent must not pick on its own adds `hidden: true`, as `agents/engineering-qa.md` does; its model is set in `configs/opencode.json`.
 
 ## Skills and agents currently in this repo
 
@@ -73,8 +73,8 @@ When editing an agent:
 
 1. Read the existing agent file first to understand its scope, `mode`, and `permission`.
 2. Keep the `description` accurate — the host uses it to decide when to dispatch the agent.
-3. Keep the body focused on what the agent must do and what it must return. Do not duplicate skill content; reference a skill by name if the agent should apply it.
-4. For a hidden agent, the rule for when the main agent launches it lives in `configs/AGENTS.md` (for `acceptance`, the section "Acceptance check"). Change the rule and the agent file together.
+3. Keep the body focused on what the agent must do and what it must return. Name no skill in the body: an agent and a skill stay independent, and a skill is named only in the rule in `configs/AGENTS.md`.
+4. For a hidden agent, the rule for when the primary agent launches it lives in `configs/AGENTS.md` (for `engineering-qa`, the section "Delegation"). Change the rule and the agent file together.
 
 ## Installing skills and agents
 

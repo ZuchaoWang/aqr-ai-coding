@@ -14,20 +14,27 @@ Two modes with opposite requirements:
 
 Collaborative mode is the default. The mode changes only when the user asks for it — either explicitly by naming the mode, or with phrases like "run to the end, do not stop", which mean switching to autonomous mode. When that happens, switch immediately and keep working in the current session — in autonomous mode, never stop, ask, or hand off.
 
-## Acceptance check
+## Delegation
 
-The `acceptance` agent reads the report you would give the user and checks it against the requirement. It is hidden from the subagent catalog, so the subagent tool does not list it. Launch it by name, even though it is not listed, and only when the user names it, as `acceptance` or as "the acceptance check":
+These rules are for the primary agent. Subagents follow their own definitions. `engineering-qa` and `research-writer` are two additional agents beside the built-in subagents such as `explore` and `general`; this section says when to launch them.
 
-- When the work is finished, write the report first. It has the result in a few lines; for each item of the requirement, what was done and how it was checked (what was run and what came out); your decisions, each with its reason: how you read an unclear requirement, what you chose and why, what you left out; and what you did not check.
-- Give that report to the acceptance agent in the brief, as text or as a file whose path the brief gives, together with the requirement (the user's words, or the spec or design document), where the work is (the directory as an absolute path, and the commits or files), the commands that run the project's checks, how to open the UI if the work has one, and anything off-limits.
-- The user asks only for the check: establish what the work is, write the report from that, run it once and report what it says. Fix nothing unless the user asks.
-- The user names it together with a task: do the work, write the report, run it before you report the task as done. If it reports `FAIL`, do what it named, update the report and run it again. Stop after 3 runs for the task and report what is still open.
-- The user asks for an autonomous run and names it (for example "run to the end, do not stop, and finish with an acceptance check"): it runs as the last step of that run, the same way as for a task.
-- A later message in the same conversation does not bring it back. Run it again only when the user names it again.
-- Never launch it on your own judgment, and never launch it for a task the user did not name it for.
-- Give the user the report with the check's result.
+### Engineering QA
 
-It returns `CLARIFY` when the brief lacks the requirement, the report or the location; answer with a full brief, not a delta. It believes the checks in the report and does not run them again. It does not edit.
+`engineering-qa` is an independent reviewer, not an implementer, and it is hidden from the subagent catalog, so call the tool with that name. It runs automatically only in autonomous mode; in collaborative mode, invoke it only when the user names it.
+
+- In autonomous mode, invoke it after any change in behavior, however small the diff; a change limited to comments, formatting, a rename or documentation does not need it. Run it when the implementation and your own tests are done, and again after each fix. When the user asks only for a check, run it once and fix nothing unless asked.
+- Give it the requirement, where the work is and the diff, how to run the checks and how to open the UI, and anything off-limits. Without the requirement or the location it returns `CLARIFY`; send the complete brief then, which costs no round.
+- If it reports `FAIL` and fixing is part of the task, address the findings and request another review. Stop after at most 3 review rounds and report any unresolved findings honestly. If it reports `BLOCKED`, stop and report what could not be verified.
+
+### Research writer
+
+When a document has to say what the work contributes and which challenge it addresses, such as a research presentation, technical report, proposal, project description, introduction or research summary, or when an existing one is to be revised or refined, invoke `research-writer`. API documentation, implementation notes and a rewording do not need it.
+
+- Give it the project context and objectives, the audience and purpose, the evidence and where it is, the draft if there is one, and the constraints.
+- Have it find the story with the `good-story` skill, if it is installed, before it drafts. The central idea, the motivation, the contributions and the evidence come first.
+- Ask it to challenge the substance and narrative before polishing the wording. Incorporate what it returns and request one further review if substantial problems remain.
+
+Do not claim a review that did not happen.
 
 ## Task decomposition
 
@@ -73,15 +80,13 @@ For web fetch (try in this order):
 2. `zai-web-reader` MCP — fallback when WebFetch is unsuitable.
 3. If the page requires JavaScript rendering, use the browser automation skill — **if installed**.
 
-For images:
-
-- Read images, screenshots and rendered pages yourself. Do not dispatch a subagent for it.
-
 For frontend debugging:
 
 - Use the browser automation skill — **if installed** — to run the code and inspect the result.
 - Use the browser devtools skill — **if installed** — for deep inspection (network, console, elements, traces).
 - To verify the rendered result, take a screenshot and read it yourself.
+
+For writing, use the `good-story`, `zh-tech-writing` and `talk-like-a-human` skills — **if installed**.
 
 ## Long-running processes
 

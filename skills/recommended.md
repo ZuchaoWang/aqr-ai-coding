@@ -152,3 +152,18 @@ work: `zh-tech-writing` sets the standard for Chinese technical documents,
   and is not used with opencode. The folder also carries
   `scripts/check_terms.py`, an optional Python 3 script that checks a
   project's documents against a glossary of approved terms.
+
+## 11. research narrative
+
+No CLI is needed. Install `good-story` from the `Rimagination/good-story`
+repository by copying `SKILL.md`, `references/`, `examples/`, `templates/`
+and `LICENSE` into `~/.config/opencode/skills/good-story/`. The rest of the
+repository is evals, release files and PowerShell scripts, which the skill
+does not use at run time.
+
+- `good-story` — find the story of a research project before a report or a
+  presentation is written: the central contribution, which contributions
+  matter and which are details, a narrative that connects problem, approach,
+  evidence and significance, and a claim no wider than the evidence. It
+  refuses to inflate weak evidence. Use it before drafting, not as
+  proofreading at the end.

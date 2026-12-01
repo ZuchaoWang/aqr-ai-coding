@@ -19,6 +19,12 @@
     },
     "summary": {
       "model": "{env:OC_SMALL_MODEL}"
+    },
+    "engineering-qa": {
+      "model": "{env:OC_BIG_MODEL}"
+    },
+    "research-writer": {
+      "model": "{env:OC_BIG_MODEL}"
     }
   },
   "compaction": {
