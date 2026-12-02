@@ -11,4 +11,5 @@ COPILOT_GITHUB_TOKEN="" \
 OC_MAIN_MODEL="opencode-go/deepseek-v4.1-flash" \
 OC_SMALL_MODEL="opencode-go/deepseek-v4.1-flash" \
 OC_BIG_MODEL="opencode-go/deepseek-v4.1-flash" \
+OC_EDIT_EFFECT="deny" \
 exec opencode --standalone "$@"

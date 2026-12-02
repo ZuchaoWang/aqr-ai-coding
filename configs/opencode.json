@@ -35,6 +35,7 @@
     { "action": "read", "resource": "~/.local/share/opencode/auth.json", "effect": "deny" },
     { "action": "read", "resource": "~/.local/share/opencode/account.json", "effect": "deny" },
     { "action": "edit", "resource": "/*", "effect": "ask" },
+    { "action": "edit", "resource": "/*", "effect": "{env:OC_EDIT_EFFECT}" },
     { "action": "edit", "resource": "/tmp/*", "effect": "allow" },
     { "action": "websearch", "resource": "*", "effect": "allow" }
   ],
@@ -43,8 +44,7 @@
     { "action": "provider.use", "resource": "zai-coding-plan", "effect": "allow" },
     { "action": "provider.use", "resource": "clinepass", "effect": "allow" },
     { "action": "provider.use", "resource": "github-copilot", "effect": "allow" },
-    { "action": "provider.use", "resource": "opencode-go", "effect": "allow" },
-    { "action": "provider.use", "resource": "opencode", "effect": "allow" }
+    { "action": "provider.use", "resource": "opencode-go", "effect": "allow" }
   ],
   "providers": {
     "clinepass": {
@@ -112,21 +112,6 @@
         "gpt-6-sol": { "disabled": true },
         "gpt-6.1-sol": { "disabled": true },
         "gpt-6.2-astra": { "disabled": true }
-      }
-    },
-    "opencode": {
-      "models": {
-        "beam-free": { "disabled": true },
-        "big-pickle": { "disabled": true },
-        "deepseek-v4.1-flash-free": { "limit": { "context": 200000 } },
-        "flint-40b-free": { "disabled": true },
-        "hy4-flash-free": { "disabled": true },
-        "iceman-free": { "disabled": true },
-        "mimo-v2.6-flash-free": { "disabled": true },
-        "nemotron-3.5-lightning-free": { "disabled": true },
-        "nemotron-3.5-super-vl-free": { "disabled": true },
-        "seaglass-alpha-free": { "disabled": true },
-        "tidepool-alpha-free": { "disabled": true }
       }
     },
     "opencode-go": {
