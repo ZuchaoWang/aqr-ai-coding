@@ -26,6 +26,9 @@ skills/<skill-name>/
 skills/recommended.md   # third-party skills worth installing (doc, not a skill)
 agents/<agent-name>.md  # subagent definition
 configs/                # opencode v2 global config, managed here and copied into ~/.config/opencode/
+  AGENTS.md             # primary-agent instructions: execution modes, git workflow, tool order, delegation, acceptance check
+  opencode.json         # agents' model bindings ({env:OC_*}), providers, permissions, plugins
+  opencode-wrapper      # launcher template for ~/.local/bin: sets vendor API keys and OC_MAIN/SMALL/BIG_MODEL
 ```
 
 ## Installing
