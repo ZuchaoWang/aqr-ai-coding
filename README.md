@@ -27,7 +27,7 @@ For literature search, reading, and evidence synthesis. This setup is deliberate
 | From | To | Notes |
 | - | - | - |
 | `configs/research/opencode.json` | `<container>~/.config/opencode/opencode.json` | The `plugins` array enables `opencode-planning-with-files`. Copy that plugin's companion skill `planning-with-files` from the same package into `<container>~/.config/opencode/skills/`. |
-| `configs/research/behavior.md` | `<container>~/.config/opencode/behavior.md` | Git workflow for research: commit everything to `master`, quietly, with no other branches and no remote. The config lists it under `instructions`. |
+| `configs/research/behavior.md` | `<container>~/.config/opencode/behavior.md` | Git workflow for research: commit everything to `master`, quietly, with no remote and no long-lived branches. The config lists it under `instructions`. |
 | `configs/AGENTS.md` | `<container>~/.config/opencode/AGENTS.md` | Shared primary-agent instructions. |
 | `agents/acceptance.md` | `<container>~/.config/opencode/agents/acceptance.md` | Add the `acceptance` model entry and set `OC_BIG_MODEL`, as described under [Installing](#5-installing). |
 | `configs/research/opencode-env` | `~/.config/opencode/opencode-env` | Copy it as is, fill in the values, and pass it with `docker run --env-file` or Compose `env_file:`. It holds keys; keep it out of the repository. |
