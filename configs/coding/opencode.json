@@ -1,0 +1,185 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "{env:OC_MAIN_MODEL}",
+  "default_agent": "build",
+  "plugins": ["superpowers@git+https://github.com/obra/superpowers.git"],
+  "instructions": ["~/.config/opencode/machine.md", "~/.config/opencode/behavior.md"],
+  "agents": {
+    "plan": {
+      "disabled": true
+    },
+    "general": {
+      "model": "{env:OC_SMALL_MODEL}"
+    },
+    "explore": {
+      "model": "{env:OC_SMALL_MODEL}"
+    },
+    "title": {
+      "model": "{env:OC_SMALL_MODEL}"
+    },
+    "summary": {
+      "model": "{env:OC_SMALL_MODEL}"
+    },
+    "acceptance": {
+      "model": "{env:OC_BIG_MODEL}"
+    }
+  },
+  "compaction": {
+    "auto": true,
+    "buffer": 20000
+  },
+  "permissions": [
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+    { "action": "read", "resource": "~/.local/share/opencode/auth.json", "effect": "deny" },
+    { "action": "read", "resource": "~/.local/share/opencode/account.json", "effect": "deny" },
+    { "action": "edit", "resource": "/*", "effect": "ask" },
+    { "action": "edit", "resource": "/*", "effect": "{env:OC_EDIT_EFFECT}" },
+    { "action": "edit", "resource": "/tmp/*", "effect": "allow" },
+    { "action": "websearch", "resource": "*", "effect": "allow" }
+  ],
+  "policies": [
+    { "action": "provider.use", "resource": "*", "effect": "deny" },
+    { "action": "provider.use", "resource": "zai-coding-plan", "effect": "allow" },
+    { "action": "provider.use", "resource": "clinepass", "effect": "allow" },
+    { "action": "provider.use", "resource": "github-copilot", "effect": "allow" },
+    { "action": "provider.use", "resource": "opencode-go", "effect": "allow" }
+  ],
+  "providers": {
+    "clinepass": {
+      "name": "ClinePass",
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "env": ["CLINEPASS_API_KEY"],
+      "settings": {
+        "baseURL": "https://api.cline.bot/api/v1"
+      },
+      "models": {
+        "cline-pass/kimi-k3.1-pro": {
+          "name": "kimi-k3.1-pro",
+          "limit": { "context": 300000, "output": 65536 },
+          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] }
+        },
+        "cline-pass/deepseek-v4.1-flash-1017": {
+          "name": "deepseek-v4.1-flash",
+          "limit": { "context": 300000, "output": 65536 },
+          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] }
+        },
+        "cline-pass/glm-5.3-flash": {
+          "name": "glm-5.3-flash",
+          "limit": { "context": 300000, "output": 65536 },
+          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] }
+        }
+      }
+    },
+    "github-copilot": {
+      "env": ["COPILOT_GITHUB_TOKEN"],
+      "models": {
+        "gpt-6.1-terra": { "limit": { "context": 300000 } },
+        "gpt-6-luna": { "limit": { "context": 300000 } },
+        "gpt-6.2-sol": { "limit": { "context": 300000 } },
+        "auto": { "disabled": true },
+        "gemini-3.8-flash": { "disabled": true },
+        "gemini-4-hydrogen": { "disabled": true },
+        "gpt-5.3-codex": { "disabled": true },
+        "gpt-5.6-luna": { "disabled": true },
+        "grok-4.6": { "disabled": true },
+        "grok-4.7": { "disabled": true },
+        "kimi-k3": { "disabled": true },
+        "mai-code-1.1-flash": { "disabled": true },
+        "mai-code-2": { "disabled": true },
+        "mai-code-2-flash": { "disabled": true },
+        "claude-fable-5": { "disabled": true },
+        "claude-fable-5.1": { "disabled": true },
+        "claude-fable-5.2": { "disabled": true },
+        "claude-haiku-4.5": { "disabled": true },
+        "claude-haiku-5.5": { "disabled": true },
+        "claude-opus-4.8": { "disabled": true },
+        "claude-opus-4.8-fast": { "disabled": true },
+        "claude-opus-5": { "disabled": true },
+        "claude-opus-5.5": { "disabled": true },
+        "claude-sonnet-4.6": { "disabled": true },
+        "claude-sonnet-5": { "disabled": true },
+        "claude-sonnet-5.5": { "disabled": true },
+        "gemini-4-argon": { "disabled": true },
+        "gemini-4-carbon": { "disabled": true },
+        "gemini-4-neon": { "disabled": true },
+        "grok-4.5": { "disabled": true },
+        "gpt-5.4-nano": { "disabled": true },
+        "gpt-5.6-sol": { "disabled": true },
+        "gpt-5.6-terra": { "disabled": true },
+        "gpt-6-astra": { "disabled": true },
+        "gpt-6-sol": { "disabled": true },
+        "gpt-6.1-sol": { "disabled": true },
+        "gpt-6.2-astra": { "disabled": true }
+      }
+    },
+    "opencode-go": {
+      "env": ["OPENCODE_GO_API_KEY"],
+      "models": {
+        "glm-5.3-flash": { "limit": { "context": 300000 } },
+        "deepseek-v4.1-flash": { "limit": { "context": 300000 } },
+        "kimi-k3.1-pro": { "limit": { "context": 300000 } },
+        "beam-free": { "disabled": true },
+        "claude-haiku-5-5": { "disabled": true },
+        "deepseek-v4-pro": { "disabled": true },
+        "gemini-4-argon": { "disabled": true },
+        "glm-5.3": { "disabled": true },
+        "gpt-5.6-luna": { "disabled": true },
+        "gpt-6-luna": { "disabled": true },
+        "grok-4.7": { "disabled": true },
+        "hungerg-free": { "disabled": true },
+        "hy3": { "disabled": true },
+        "hy4": { "disabled": true },
+        "hy4-flash-free": { "disabled": true },
+        "hy4-preview": { "disabled": true },
+        "iceman-contributor-free": { "disabled": true },
+        "kimi-k2.7-code": { "disabled": true },
+        "kimi-k3": { "disabled": true },
+        "longcat-2.5": { "disabled": true },
+        "mimo-v2.5": { "disabled": true },
+        "mimo-v2.5-pro": { "disabled": true },
+        "mimo-v2.6-flash": { "disabled": true },
+        "mimo-v2.6-pro": { "disabled": true },
+        "minimax-m3": { "disabled": true },
+        "minimax-m3.1-flash": { "disabled": true },
+        "muse-spark-1.2-contributor": { "disabled": true },
+        "muse-spark-1.3-contributor": { "disabled": true },
+        "qwen3.7-plus": { "disabled": true },
+        "qwen3.8-flash": { "disabled": true },
+        "qwen3.8-max": { "disabled": true },
+        "qwen4-max": { "disabled": true },
+        "step-5-preview": { "disabled": true }
+      }
+    },
+    "zai-coding-plan": {
+      "env": ["ZHIPU_API_KEY"],
+      "models": {
+        "glm-5.4": { "limit": { "context": 300000 } },
+        "glm-5.3-flash": { "limit": { "context": 300000 } },
+        "glm-5.3-highspeed": { "disabled": true },
+        "glm-5.3": { "disabled": true }
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "zai-web-reader": {
+        "type": "remote",
+        "url": "https://api.z.ai/api/mcp/web_reader/mcp",
+        "headers": {
+          "Authorization": "Bearer {env:ZHIPU_API_KEY}"
+        },
+        "timeout": { "execution": 10000 }
+      },
+      "zai-web-search": {
+        "type": "remote",
+        "url": "https://api.z.ai/api/mcp/web_search_prime/mcp",
+        "headers": {
+          "Authorization": "Bearer {env:ZHIPU_API_KEY}"
+        },
+        "timeout": { "execution": 10000 }
+      }
+    }
+  }
+}

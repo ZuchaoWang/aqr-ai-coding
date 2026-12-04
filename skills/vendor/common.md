@@ -1,29 +1,11 @@
 # Recommended third-party skills
 
-Third-party skills worth installing for opencode. Section 1 covers skills
-that arrive through an opencode plugin; the other sections list standalone
-skills grouped by tool. Install a standalone skill by copying its folder
-into `~/.config/opencode/skills/`.
+Third-party skills worth installing for opencode, grouped by tool. Session
+plugins are not listed here: each scenario's `opencode.json` sets its own
+plugin. Install a standalone skill by copying its folder into
+`~/.config/opencode/skills/`.
 
-## 1. plugins
-
-A plugin bundles skills with code that hooks into every session: add it to
-the `plugins` array in `~/.config/opencode/opencode.json` and opencode
-fetches it on its next start. The two plugins below overlap, so install at
-most one. The default for this setup is superpowers.
-
-- `superpowers` — process skills for a coding agent: brainstorm before
-  building, debug systematically before fixing, test-driven development,
-  write and execute plans, verify before claiming done. Add
-  `"superpowers@git+https://github.com/obra/superpowers.git"` to the
-  `plugins` array.
-- `opencode-planning-with-files` — file-based planning for a pure research
-  agent: the plan lives in files and is injected into every turn. Add
-  `"opencode-planning-with-files"` to the `plugins` array and copy its
-  companion skill `planning-with-files` from the same repo into
-  `~/.config/opencode/skills/`.
-
-## 2. tavily
+## 1. tavily
 
 `npm install -g @tavily/cli`; set `TAVILY_API_KEY`.
 
@@ -31,27 +13,27 @@ most one. The default for this setup is superpowers.
 - `tavily-entity` — fill in a company, person, or organization record
   from authoritative web sources.
 
-## 3. firecrawl
+## 2. firecrawl
 
 `npm install -g firecrawl-cli`; set `FIRECRAWL_API_KEY`.
 
 - `firecrawl-search` — search the web.
 
-## 4. context7
+## 3. context7
 
 `npm install -g ctx7`; set `CONTEXT7_API_KEY`.
 
 - `find-docs` — retrieve up-to-date documentation for a library or
   framework.
 
-## 5. playwright
+## 4. playwright
 
 `npm install -g @playwright/cli`; no key needed. The skill is the
 package's `skills/playwright-cli/` folder.
 
 - `playwright-cli` — automate a browser.
 
-## 6. chrome devtools
+## 5. chrome devtools
 
 `npm install -g chrome-devtools-mcp`; no key needed. The skill is the
 package's `skills/chrome-devtools-cli/` folder. Re-copy it whenever the
@@ -59,14 +41,14 @@ CLI is updated, because its command syntax may change.
 
 - `chrome-devtools-cli` — inspect a browser in depth.
 
-## 7. anthropic skills
+## 6. anthropic skills
 
 https://github.com/anthropics/skills
 
 - `docx`, `pdf`, `pptx`, `xlsx` — create and edit Office documents.
 - `skill-creator` — guidance for writing new skills.
 
-## 8. K-Dense
+## 7. K-Dense
 
 <https://github.com/K-Dense-AI/scientific-agent-skills>.
 
@@ -89,14 +71,14 @@ Skip `PARALLEL_API_KEY` and `OPENROUTER_API_KEY` for this setup.
   scientific diagrams.
 - `markitdown` — convert PDFs and other documents into Markdown.
 
-## 9. mermaid
+## 8. mermaid
 
 https://github.com/Agents365-ai/365-skills, folder
 `plugins/mermaid/skills/mermaid-skill`. Upstream marks it manual-only.
 
 - `mermaid-skill` — create Mermaid diagrams with automatic layout.
 
-## 10. writing style
+## 9. writing style
 
 - `zh-tech-writing` — write or revise Chinese technical documents so they
   read like a senior engineer wrote them.
@@ -109,7 +91,7 @@ https://github.com/Agents365-ai/365-skills, folder
   `talk-like-a-human/`. Do not run upstream's `install.py`; it targets
   Claude Code, Codex, and Gemini CLI, not opencode.
 
-## 11. research narrative
+## 10. research narrative
 
 https://github.com/Rimagination/good-story. The skill is at the repo root;
 its evals, release files and PowerShell scripts are not needed.

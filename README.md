@@ -1,8 +1,42 @@
 # aqr-ai-coding
 
-Custom AI-coding skills and a read-only `acceptance` subagent. Install only the items you need, at user or project scope.
+Custom AI-coding skills, a read-only `acceptance` subagent, and two ready-to-install OpenCode setups: one for coding work and one for research.
 
-## Skills
+## 1. Setups
+
+Both setups install the same `configs/AGENTS.md` and can use the third-party skills in [`skills/vendor/common.md`](skills/vendor/common.md). They differ in plugin, behavior, and how OpenCode is launched. The two session plugins overlap, so use one at a time.
+
+### 1.1 Coding
+
+For code work on a developer machine. OpenCode runs in the CLI through a wrapper in standalone mode (`opencode --standalone`), so the wrapper's environment carries the vendor keys and the per-role model IDs.
+
+| From | To | Notes |
+| - | - | - |
+| `configs/coding/opencode.json` | `~/.config/opencode/opencode.json` | The `plugins` array enables `superpowers`. |
+| `configs/coding/behavior.md` | `~/.config/opencode/behavior.md` | Git workflow for code: integrate into `dev`, task branches, merge only when asked. The config lists it under `instructions`. |
+| `configs/coding/opencode-wrapper` | `~/.local/bin/<name>` | Fill in the API keys and `OC_*` values, then `chmod +x`. Start OpenCode with it. |
+| `configs/AGENTS.md` | `~/.config/opencode/AGENTS.md` | Shared primary-agent instructions. |
+| `skills/custom/*` | `~/.config/opencode/skills/<skill-name>/` | Drop the `custom/` level. |
+| `agents/acceptance.md` | `~/.config/opencode/agents/acceptance.md` | Add the `acceptance` model entry and set `OC_BIG_MODEL`, as described under [Installing](#4-installing). |
+| `skills/vendor/common.md` | — | Install the third-party skills you want, as its sections describe. |
+
+### 1.2 Research
+
+For literature search, reading, and evidence synthesis. This setup is deliberately lightweight: no custom skills and no `acceptance` agent. OpenCode runs inside a Docker container as a service, not in standalone CLI mode, and callers use the v2 HTTP API (`opencode serve`).
+
+| From | To | Notes |
+| - | - | - |
+| `configs/research/opencode.json` | `<container>~/.config/opencode/opencode.json` | The `plugins` array enables `opencode-planning-with-files`. Copy that plugin's companion skill `planning-with-files` from the same package into `<container>~/.config/opencode/skills/`. |
+| `configs/research/behavior.md` | `<container>~/.config/opencode/behavior.md` | Git workflow for research: commit everything to `master`, quietly, with no other branches and no remote. The config lists it under `instructions`. |
+| `configs/AGENTS.md` | `<container>~/.config/opencode/AGENTS.md` | Shared primary-agent instructions. |
+| `configs/research/opencode-env` | Anywhere | Copy it, fill in the values, and pass it with `docker run --env-file <file>`. |
+| `skills/vendor/common.md` | — | Install the research skills you want, as its sections describe. |
+
+Start the service in the container with `opencode serve --hostname 0.0.0.0 --port 4096`, then call the v2 API on that port. Do not use the coding wrapper or `--standalone` here. Do not install `skills/custom/*` or `agents/acceptance.md` in this setup.
+
+The two `opencode.json` files duplicate the provider, model, permission, and MCP blocks. When you change one, change the other to match.
+
+## 2. Skills
 
 - `aqr-code-pattern` — Universal code quality principles plus opinionated repo layout defaults, frontend architecture patterns, and stack style defaults for code, tests, and notebooks.
 - `aqr-design-system` — Applying an existing design system: designing pure HTML+CSS mockups, building new UI, restyling pages, or auditing design consistency.
@@ -13,45 +47,50 @@ Custom AI-coding skills and a read-only `acceptance` subagent. Install only the 
 All five skills are doc only — no executable code. `aqr-cleanup` is manual-only
 (invoked by name); the other four are auto-invocable.
 
-## Agents
+## 3. Agent
 
 [`acceptance`](agents/acceptance.md) checks finished work against the complete request and the primary agent’s report. It uses `OC_BIG_MODEL` and runs at the end of every autonomous request or when the user explicitly requests an acceptance check. It reports a verdict without editing. See the [acceptance check rules](configs/AGENTS.md#acceptance-check).
 
-## Layout
+## 4. Layout
 
 ```
-skills/<skill-name>/
-  SKILL.md              # skill definition
-  reference/            # explanatory docs loaded on demand
-skills/recommended.md   # third-party skills worth installing (doc, not a skill)
-agents/<agent-name>.md  # subagent definition
-configs/                # opencode v2 global config, managed here and copied into ~/.config/opencode/
-  AGENTS.md             # primary-agent instructions: execution modes, git workflow, tool order, delegation, acceptance check
-  opencode.json         # agents' model bindings ({env:OC_*}), providers, permissions, plugins
-  opencode-wrapper      # launcher template for ~/.local/bin: sets vendor API keys and OC_MAIN/SMALL/BIG_MODEL
+skills/custom/<skill-name>/   # this repo's own skills
+  SKILL.md                    # skill definition
+  reference/                  # explanatory docs loaded on demand
+skills/vendor/common.md       # third-party skills worth installing (doc, not a skill)
+agents/<agent-name>.md        # subagent definition
+configs/                      # opencode v2 config, managed here and copied into the host
+  AGENTS.md                   # shared primary-agent instructions: execution modes, tool order, delegation, acceptance check
+  coding/
+    opencode.json             # coding config: superpowers plugin, behavior.md
+    behavior.md               # coding git workflow: dev branch and merge rules
+    opencode-wrapper          # launcher template for ~/.local/bin: sets vendor keys and OC_* models, runs opencode --standalone
+  research/
+    opencode.json             # research config: planning-with-files plugin, no acceptance agent
+    behavior.md               # research git workflow: auto-commit to master, quietly, local only
+    opencode-env              # env-file template for the container service
 ```
 
-## Installing
+## 5. Installing
 
 Copy the item verbatim into the host's location:
 
 ```
 # opencode v2 (config uses v2 fields: permissions, plugins, instructions, providers, mcp.servers; global config under ~/.config/opencode/, not ~/.opencode/)
-~/.config/opencode/skills/<skill-name>/       # user scope
-<project>/.opencode/skills/<skill-name>/      # project scope
-~/.config/opencode/agents/<agent-name>.md     # agents, user scope
-<project>/.opencode/agents/<agent-name>.md    # agents, project scope
+~/.config/opencode/skills/<skill-name>/            # copy skills/custom/<skill-name> here
+~/.config/opencode/agents/<agent-name>.md          # agents, user scope
+<project>/.opencode/agents/<agent-name>.md         # agents, project scope
 ```
 
-To install `acceptance`, include its model entry from `configs/opencode.json` and its dispatch rules from `configs/AGENTS.md`. Set `OC_BIG_MODEL` in the OpenCode server’s environment. When syncing a previous installation, remove any retired agent definitions and model entries. The live configuration holds copies, so repository changes do not update it automatically.
+To install `acceptance`, include its model entry from `configs/coding/opencode.json` and its dispatch rules from `configs/AGENTS.md`. Set `OC_BIG_MODEL` in the OpenCode server’s environment. When syncing a previous installation, remove any retired agent definitions and model entries. The live configuration holds copies, so repository changes do not update it automatically.
 
-`opencode.json` references `~/.config/opencode/machine.md` for machine-specific instructions. That file is intentionally outside this repo — each machine keeps its own, and OpenCode silently skips it when absent.
+`opencode.json` references `~/.config/opencode/machine.md` for machine-specific instructions. That file is intentionally outside this repo — each machine keeps its own, and OpenCode silently skips it when absent. Each setup's `behavior.md` is referenced the same way.
 
-## Editing
+## 6. Editing
 
-Match the conventions of existing files: markdown starts with a `#` title, reference docs use numbered headings and `-` bullets with no `---` separators. Verify changes by inspection — the file tree is intact, every `SKILL.md` and agent file has YAML frontmatter (two `---` lines), no file starts with a `Status:` header, and every reference listed in a `SKILL.md` exists. Keep the skill split non-overlapping when adding content.
+Match the conventions of existing files: skill, agent, and README documents start with a `#` title, instruction fragments in `configs/` start with a `##` section heading, and reference docs use numbered headings and `-` bullets with no `---` separators. Verify changes by inspection — the file tree is intact, every `SKILL.md` and agent file has YAML frontmatter (two `---` lines), no file starts with a `Status:` header, and every reference listed in a `SKILL.md` exists. Keep the skill split non-overlapping when adding content.
 
-## References
+## 7. References
 
 External sources adapted by these skills:
 

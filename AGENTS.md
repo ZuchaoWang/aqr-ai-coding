@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This file is for contributors to this repository. `configs/AGENTS.md` is the installable global instruction file for OpenCode.
+This file is for contributors to this repository. `configs/AGENTS.md` is the installable global instruction file for OpenCode, and `configs/<scenario>/behavior.md` holds the git rules for each setup.
 
 ## Repository purpose
 
@@ -11,21 +11,27 @@ Skills and agents in this repository ship documentation only, not executable cod
 ## Design principles
 
 - **Keep definitions portable.** Skill and agent files must not name this repository or assume its layout or install paths. A skill may link to reference files within its own directory.
-- **Keep definitions independent.** Skills and agents must not name, invoke, or depend on one another. `AGENTS.md` may name both and say when to use them together. Put shared rules for the primary agent in `configs/AGENTS.md`.
+- **Keep definitions independent.** Skills and agents must not name, invoke, or depend on one another. `AGENTS.md` may name both and say when to use them together. Put shared rules for the primary agent in `configs/AGENTS.md`, and scenario-specific rules in that scenario's `behavior.md`.
 - **Separate selection from instructions.** Use frontmatter to say what the skill or agent is for and when to choose it. An agent's description can also state limits specific to its dispatch or follow-up. Use the body to say what to do and what to return.
-- **Configure models outside agent files.** Set `agents.<name>.model` in `configs/opencode.json` using an environment reference such as `{env:OC_BIG_MODEL}`. Do not set `model:` or pin a provider or model ID in an agent file.
+- **Configure models outside agent files.** Set `agents.<name>.model` in the setup's `opencode.json` under `configs/` using an environment reference such as `{env:OC_BIG_MODEL}`. Do not set `model:` or pin a provider or model ID in an agent file.
 - **Limit permissions to the task.** A reviewer that only reports findings should not have file-editing tools. If it can use a shell, its instructions must also forbid writing through the shell.
 
 ## Layout
 
 ```
-skills/
+skills/custom/
   <skill-name>/
     SKILL.md                  # skill definition: YAML frontmatter + body
     reference/                # explanatory docs loaded on demand; subfolders allowed
-skills/recommended.md        # third-party skills worth installing (doc, not a skill)
+skills/vendor/common.md       # third-party skills worth installing (doc, not a skill)
 agents/<agent-name>.md        # subagent definition: YAML frontmatter + body
-configs/                      # opencode global config (AGENTS.md, opencode.json)
+configs/
+  AGENTS.md                   # shared opencode global instructions
+  <scenario>/                 # coding or research
+    opencode.json             # complete config for that setup, including its plugin
+    behavior.md               # git rules for that setup, listed under instructions
+    opencode-wrapper          # coding only: launcher template for the CLI
+    opencode-env              # research only: env-file template for the container service
 ```
 
 Each `SKILL.md` starts with YAML frontmatter:
@@ -88,8 +94,7 @@ These are opt-in. Skills that state a universal floor are typically installed at
 opencode (global config lives under `~/.config/opencode/`, not `~/.opencode/`):
 
 ```
-~/.config/opencode/skills/<skill-name>/       # user scope
-<project>/.opencode/skills/<skill-name>/      # project scope
+~/.config/opencode/skills/<skill-name>/       # copy skills/custom/<skill-name> here
 ~/.config/opencode/agents/<agent-name>.md     # agents, user scope
 <project>/.opencode/agents/<agent-name>.md    # agents, project scope
 ```
@@ -106,9 +111,9 @@ The live OpenCode config at `~/.config/opencode/` holds copies, not symlinks. To
 
 There is no test suite. Verification is by inspection:
 
-- `find skills agents -type f | sort` — check the file tree is intact.
-- `grep -rn "^Status:" skills/ agents/` — should return nothing. Markdown files start with a `#` title, not a `Status:` header.
-- `grep -n "^---$" skills/*/SKILL.md` — confirm every SKILL.md has YAML frontmatter (two `---` lines).
+- `find skills agents configs -type f | sort` — check the file tree is intact.
+- `grep -rn "^Status:" skills/ agents/ configs/` — should return nothing. Markdown files start with a `#` title, not a `Status:` header.
+- `grep -n "^---$" skills/custom/*/SKILL.md` — confirm every SKILL.md has YAML frontmatter (two `---` lines).
 - `grep -n "^---$" agents/*.md` — confirm every agent file has YAML frontmatter (two `---` lines).
-- Check changed definitions for repository references, cross-references to other skills or agents, and model settings outside `configs/opencode.json`.
+- Check changed definitions for repository references, cross-references to other skills or agents, and model settings outside `configs/*/opencode.json`.
 - Read each changed `SKILL.md` and agent file end to end before considering it ready.

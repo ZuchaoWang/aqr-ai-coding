@@ -2,8 +2,8 @@
   "$schema": "https://opencode.ai/config.json",
   "model": "{env:OC_MAIN_MODEL}",
   "default_agent": "build",
-  "plugins": ["superpowers@git+https://github.com/obra/superpowers.git"],
-  "instructions": ["~/.config/opencode/machine.md"],
+  "plugins": ["opencode-planning-with-files"],
+  "instructions": ["~/.config/opencode/machine.md", "~/.config/opencode/behavior.md"],
   "agents": {
     "plan": {
       "disabled": true
@@ -19,9 +19,6 @@
     },
     "summary": {
       "model": "{env:OC_SMALL_MODEL}"
-    },
-    "acceptance": {
-      "model": "{env:OC_BIG_MODEL}"
     }
   },
   "compaction": {
