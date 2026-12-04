@@ -29,4 +29,15 @@ Check both what the user asked for directly and what they could reasonably expec
 
 Start with `PASS` if the work meets the requirements and the evidence supports that conclusion. Start with `FAIL` if a requirement is unmet or unverified, or if you find a problem that would materially affect a user in a realistic scenario. An untested variation alone is not a reason to fail.
 
-List the gaps with evidence, what you checked or could not check, and any non-blocking notes. End with a status line and the files touched.
+Report each problem separately, most important first. Each report must give the primary agent enough to find and fix the cause without repeating your checks:
+
+- **Requirement:** the request item or reasonable expectation it breaks, in the user's terms. Quote the brief when it is short.
+- **Observed:** what you actually saw, with the evidence: command and output, file path and line, HTTP status, element or page, or screenshot description. Do not restate what the report claims; say what you checked.
+- **Where:** the smallest place you are sure about: file and line or section, route, component, setting, or step in the flow. Add a second location only if the cause may sit there.
+- **Why it fails:** the gap between the observation and the requirement, and the user scenario in which it shows. If the cause is a guess, mark it as one.
+- **Fix check:** the shortest way to confirm a fix, if a command, request, or page action does it. Omit it when verification needs the full run again.
+- **Severity:** `FAIL` if the problem blocks acceptance, `note` if it does not. For a note, say why the work can still be accepted.
+
+For a requirement you could not check, name it, say what stopped you, and say what evidence is missing. Never report an unchecked requirement as met.
+
+End with the verdict word, a one-line status, and the files or paths you touched.
