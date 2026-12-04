@@ -16,6 +16,18 @@ Skills and agents in this repository ship documentation only, not executable cod
 - **Configure models outside agent files.** Set `agents.<name>.model` in the setup's `opencode.json` under `configs/` using an environment reference such as `{env:OC_BIG_MODEL}`. Do not set `model:` or pin a provider or model ID in an agent file.
 - **Limit permissions to the task.** A reviewer that only reports findings should not have file-editing tools. If it can use a shell, its instructions must also forbid writing through the shell.
 
+## Setup decisions
+
+- Two setups share one instruction file: `configs/coding/` for code work and `configs/research/` for research. Each holds a complete `opencode.json` and a `behavior.md`.
+- Plugins are set in each setup's `opencode.json`. There is no `plugins/` folder, and the two session plugins overlap, so one setup is active at a time.
+- Custom skills live in `skills/custom/`; `skills/vendor/common.md` lists third-party skills only, not plugins.
+- `configs/AGENTS.md` holds the rules both setups share. Git rules are scenario-specific and live in that setup's `behavior.md`, which the config loads through `instructions`; `AGENTS.md` stays neutral.
+- Coding is launched through `configs/coding/opencode-wrapper`, installed as `opencode-<name>`. Standalone mode is a detail of that file, not the README.
+- Research is a container service driven through the v2 HTTP API, and its config has no MCP servers. README destinations for it are container paths backed by bind mounts. The env file is a template named `opencode-env`; per-service launch and env provisioning belong to the deployment, not this repo.
+- Both setups install `acceptance`. A request stops after five checks, and the report lists only failures, each with a location.
+- README covers the scenarios and their install tables only. It does not repeat the installing or editing rules that live here.
+- The two `opencode.json` files duplicate the provider, model, and permission blocks; keep them in sync.
+
 ## Layout
 
 ```
