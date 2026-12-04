@@ -31,7 +31,6 @@ configs/
     opencode.json             # complete config for that setup, including its plugin
     behavior.md               # git rules for that setup, listed under instructions
     opencode-wrapper          # coding only: launcher template for the CLI
-    opencode-service          # research only: per-service launcher that loads one env file
     opencode-env              # research only: env-file template for the container service
 ```
 

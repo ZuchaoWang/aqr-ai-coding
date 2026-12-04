@@ -8,7 +8,7 @@ Both setups install the same `configs/AGENTS.md` and can use the third-party ski
 
 ### 1.1 Coding
 
-For code work on a developer machine. OpenCode runs in the CLI through a wrapper in standalone mode (`opencode --standalone`), so the wrapper's environment carries the vendor keys and the per-role model IDs.
+For code work on a developer machine. OpenCode runs in the CLI through a wrapper (`opencode-wrapper`).
 
 | From | To | Notes |
 | - | - | - |
@@ -22,7 +22,7 @@ For code work on a developer machine. OpenCode runs in the CLI through a wrapper
 
 ### 1.2 Research
 
-For literature search, reading, and evidence synthesis. This setup is deliberately lightweight: no custom skills. It still installs the `acceptance` agent. OpenCode runs inside a Docker container as a service, not in standalone CLI mode, and callers use the v2 HTTP API (`opencode serve`).
+For research and data analysis. This setup is deliberately lightweight without custom skills. It is usually run as a backend opencode service and a web frontend, inside a docker container. The backend runs via opencode api, which is started by `opencode serve` with an environment file `opencode-env` specifying the necessary variables.
 
 | From | To | Notes |
 | - | - | - |
@@ -30,13 +30,8 @@ For literature search, reading, and evidence synthesis. This setup is deliberate
 | `configs/research/behavior.md` | `<container>~/.config/opencode/behavior.md` | Git workflow for research: commit everything to `master`, quietly, with no remote and no long-lived branches. The config lists it under `instructions`. |
 | `configs/AGENTS.md` | `<container>~/.config/opencode/AGENTS.md` | Shared primary-agent instructions. |
 | `agents/acceptance.md` | `<container>~/.config/opencode/agents/acceptance.md` | The config already has its model entry. Set `OC_BIG_MODEL` in the environment. |
-| `configs/research/opencode-service` | `<container>~/.local/bin/opencode-service` | Loads the env file given as its first argument, then runs `opencode serve`. |
 | `configs/research/opencode-env` | `~/.config/opencode/opencode-env` | Env-file template; use one per service. |
 | `skills/vendor/common.md` | — | Install the research skills you want, as its sections describe. |
-
-Start each service in the container with `opencode-service <env-file> --hostname 0.0.0.0 --port <port>`, then call the v2 API on that port. One container can run several services, each with its own env file; do not set those variables on the container. Do not use the coding wrapper or `--standalone` here. Do not install `skills/custom/*` in this setup.
-
-The two `opencode.json` files duplicate the provider, model, and permission blocks. When you change one, change the other to match. The research config has no MCP servers.
 
 ## 2. Skills
 
@@ -70,7 +65,6 @@ configs/                      # opencode v2 config, managed here and copied into
   research/
     opencode.json             # research config: planning-with-files plugin, acceptance agent
     behavior.md               # research git workflow: auto-commit to master, quietly, local only
-    opencode-service          # per-service launcher: loads one env file, then runs opencode serve
     opencode-env              # env-file template for the container service
 ```
 
