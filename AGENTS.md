@@ -4,7 +4,7 @@ This file is for contributors to this repository. `configs/AGENTS.md` is the ins
 
 ## Repository purpose
 
-This repository holds custom AI-coding skills and agents. Skills give the host agent reusable guidance. Agents are subagents dispatched for specific tasks. `README.md` is the single source for their list, descriptions, and auto-invocable vs manual-only split.
+This repository holds custom AI-coding skills and agents. Skills give the host agent reusable guidance. Agents are subagents dispatched for specific tasks. `README.md` is the single source for their list, descriptions, auto-invocable vs manual-only split, and file tree.
 
 Skills and agents in this repository ship documentation only, not executable code.
 
@@ -27,24 +27,6 @@ Skills and agents in this repository ship documentation only, not executable cod
 - Both setups install `acceptance`. A request stops after five checks, and the report lists only failures, each with a location.
 - README covers the scenarios and their install tables only; install locations live there, and the editing rules live here.
 - The two `opencode.json` files duplicate the provider, model, and permission blocks; keep them in sync.
-
-## Layout
-
-```
-skills/custom/
-  <skill-name>/
-    SKILL.md                  # skill definition: YAML frontmatter + body
-    reference/                # explanatory docs loaded on demand; subfolders allowed
-skills/vendor/common.md       # third-party skills worth installing (doc, not a skill)
-agents/<agent-name>.md        # subagent definition: YAML frontmatter + body
-configs/
-  AGENTS.md                   # shared opencode global instructions
-  <scenario>/                 # coding or research
-    opencode.json             # complete config for that setup, including its plugin
-    behavior.md               # git rules for that setup, listed under instructions
-    opencode-wrapper          # coding only: launcher template for the CLI
-    opencode-env              # research only: env-file template for the container service
-```
 
 ## File formats and conventions
 
@@ -75,6 +57,7 @@ permissions:
 
 `mode: subagent` lets the host dispatch the agent. `hidden: true` keeps it out of the subagent catalog but lets the primary agent call it by name. An `effect: deny` rule on the `edit` action removes file-editing tools, not shell access.
 
+- A skill may keep reference docs in a `reference/` folder, with subfolders.
 - Markdown files start with a top-level heading (`# Title`).
 - Reference docs use numbered headings and `-` bullets. No `---` horizontal separators.
 
@@ -91,7 +74,7 @@ When editing a skill:
 
 When editing an agent:
 
-1. Read the existing agent file first to understand its scope, mode, and permissions.
+1. Read the existing agent file at `agents/<agent-name>.md` first to understand its scope, mode, and permissions.
 2. Keep the `description` accurate — the host uses it to decide when to dispatch the agent.
 3. If a change affects when or how the primary agent dispatches a hidden agent, update its rule in `configs/AGENTS.md` too.
 
