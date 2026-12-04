@@ -35,9 +35,12 @@ package's `skills/playwright-cli/` folder.
 
 ## 5. chrome devtools
 
-`npm install -g chrome-devtools-mcp`; no key needed. The skill is the
-package's `skills/chrome-devtools-cli/` folder. Re-copy it whenever the
-CLI is updated, because its command syntax may change.
+`npm install -g chrome-devtools-mcp`; no key needed. The package provides
+the `chrome-devtools` command. The skill is its
+`skills/chrome-devtools-cli/` folder; re-copy it whenever the package is
+updated, because its command syntax may change. The separate
+`chrome-devtools-cli` npm package is a different tool and is not the one
+the skill uses.
 
 - `chrome-devtools-cli` — inspect a browser in depth.
 
