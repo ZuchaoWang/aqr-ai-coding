@@ -61,7 +61,7 @@ configs/                      # opencode v2 config, managed here and copied into
   coding/
     opencode.json             # coding config: superpowers plugin, behavior.md
     behavior.md               # coding git workflow: dev branch and merge rules
-    opencode-wrapper          # launcher template for ~/.local/bin: sets vendor keys and OC_* models, runs opencode --standalone
+    opencode-wrapper          # launcher template for ~/.local/bin: sets vendor keys and OC_* models, then starts OpenCode
   research/
     opencode.json             # research config: planning-with-files plugin, acceptance agent
     behavior.md               # research git workflow: auto-commit to master, quietly, local only

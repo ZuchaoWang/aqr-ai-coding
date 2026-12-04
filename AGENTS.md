@@ -25,7 +25,7 @@ Skills and agents in this repository ship documentation only, not executable cod
 - Coding is launched through `configs/coding/opencode-wrapper`, installed as `opencode-<name>`. Standalone mode is a detail of that file, not the README.
 - Research is a container service driven through the v2 HTTP API, and its config has no MCP servers. README destinations for it are container paths backed by bind mounts. The env file is a template named `opencode-env`; per-service launch and env provisioning belong to the deployment, not this repo.
 - Both setups install `acceptance`. A request stops after five checks, and the report lists only failures, each with a location.
-- README covers the scenarios and their install tables only; install locations live there, and the editing rules live here.
+- README covers the scenarios, install tables, skill and agent lists, layout, and references; the editing rules live here.
 - The two `opencode.json` files duplicate the provider, model, and permission blocks; keep them in sync.
 
 ## File formats and conventions
