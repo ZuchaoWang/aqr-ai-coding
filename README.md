@@ -34,7 +34,7 @@ For literature search, reading, and evidence synthesis. This setup is deliberate
 
 Start the service in the container with `opencode serve --hostname 0.0.0.0 --port 4096`, then call the v2 API on that port. Do not use the coding wrapper or `--standalone` here. Do not install `skills/custom/*` or `agents/acceptance.md` in this setup.
 
-The two `opencode.json` files duplicate the provider, model, permission, and MCP blocks. When you change one, change the other to match.
+The two `opencode.json` files duplicate the provider, model, and permission blocks. When you change one, change the other to match. The research config has no MCP servers.
 
 ## 2. Skills
 
