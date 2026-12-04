@@ -23,10 +23,10 @@ Skills and agents in this repository ship documentation only, not executable cod
 - Custom skills live in `skills/custom/`; `skills/vendor/common.md` lists third-party skills only, not plugins.
 - `configs/AGENTS.md` holds the rules both setups share. Git rules are scenario-specific and live in that setup's `behavior.md`, which the config loads through `instructions`; `AGENTS.md` stays neutral.
 - Coding is launched through `configs/coding/opencode-wrapper`, installed as `opencode-<name>`. Standalone mode is a detail of that file, not the README.
-- Research is a container service driven through the v2 HTTP API, and its config has no MCP servers. README destinations for it are container paths backed by bind mounts. The env file is a template named `opencode-env`; per-service launch and env provisioning belong to the deployment, not this repo.
+- Research is a container service driven through the v2 HTTP API. README destinations for it are container paths backed by bind mounts. The env file is a template named `opencode-env`; per-service launch and env provisioning belong to the deployment, not this repo.
 - Both setups install `acceptance`. A request stops after five checks, and the report lists only failures, each with a location.
 - README covers the scenarios, install tables, skill and agent lists, layout, and references; the editing rules live here.
-- The two `opencode.json` files duplicate the provider, model, and permission blocks; keep them in sync.
+- The two `opencode.json` files duplicate the provider, model, permission, and MCP blocks; keep them in sync.
 
 ## File formats and conventions
 
