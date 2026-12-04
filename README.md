@@ -22,7 +22,7 @@ For code work on a developer machine. OpenCode runs in the CLI through `opencode
 
 ### 1.2 Research
 
-For research and data analysis. This setup is deliberately lightweight without custom skills. It is usually run as a backend opencode service and a web frontend, inside a docker container. The backend runs via opencode api, which is started by `opencode serve` with an environment file `opencode-env` specifying the necessary variables.
+For research and data analysis. This setup has no custom skills and still installs the `acceptance` agent. It usually runs as an OpenCode service behind a web frontend in a Docker container; the service is started by `opencode serve`, which exposes the v2 HTTP API, with env file `opencode-env`.
 
 | From | To | Notes |
 | - | - | - |
