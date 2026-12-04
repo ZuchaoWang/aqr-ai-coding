@@ -4,7 +4,7 @@ Custom AI-coding skills, a read-only `acceptance` subagent, and two ready-to-ins
 
 ## 1. Setups
 
-Both setups install the same `configs/AGENTS.md` and can use the third-party skills in [`skills/vendor/common.md`](skills/vendor/common.md). They differ in plugin, behavior, and how OpenCode is launched. The two session plugins overlap, so use one at a time.
+Both setups install the same `configs/AGENTS.md` and can use the third-party skills in [`skills/vendor/common.md`](skills/vendor/common.md). They differ in plugin, behavior, and how OpenCode is launched. The two session plugins overlap, so use one at a time. Both configs also load `~/.config/opencode/machine.md` when it exists; it holds machine-specific notes, lives outside this repo, and is skipped when absent.
 
 ### 1.1 Coding
 
@@ -17,7 +17,7 @@ For code work on a developer machine. OpenCode runs in the CLI through a wrapper
 | `configs/coding/opencode-wrapper` | `~/.local/bin/<name>` | Fill in the API keys and `OC_*` values, then `chmod +x`. Start OpenCode with it. |
 | `configs/AGENTS.md` | `~/.config/opencode/AGENTS.md` | Shared primary-agent instructions. |
 | `skills/custom/*` | `~/.config/opencode/skills/<skill-name>/` | Drop the `custom/` level. |
-| `agents/acceptance.md` | `~/.config/opencode/agents/acceptance.md` | Add the `acceptance` model entry and set `OC_BIG_MODEL`, as described under [Installing](#4-installing). |
+| `agents/acceptance.md` | `~/.config/opencode/agents/acceptance.md` | The config already has its model entry. Set `OC_BIG_MODEL` in the environment. |
 | `skills/vendor/common.md` | — | Install the third-party skills you want, as its sections describe. |
 
 ### 1.2 Research
@@ -29,8 +29,8 @@ For literature search, reading, and evidence synthesis. This setup is deliberate
 | `configs/research/opencode.json` | `<container>~/.config/opencode/opencode.json` | The `plugins` array enables `opencode-planning-with-files`. Copy that plugin's companion skill `planning-with-files` from the same package into `<container>~/.config/opencode/skills/`. |
 | `configs/research/behavior.md` | `<container>~/.config/opencode/behavior.md` | Git workflow for research: commit everything to `master`, quietly, with no remote and no long-lived branches. The config lists it under `instructions`. |
 | `configs/AGENTS.md` | `<container>~/.config/opencode/AGENTS.md` | Shared primary-agent instructions. |
-| `agents/acceptance.md` | `<container>~/.config/opencode/agents/acceptance.md` | Add the `acceptance` model entry and set `OC_BIG_MODEL`, as described under [Installing](#5-installing). |
-| `configs/research/opencode-env` | `~/.config/opencode/opencode-env` | Copy it as is, fill in the values, and pass it with `docker run --env-file` or Compose `env_file:`. It holds keys; keep it out of the repository. |
+| `agents/acceptance.md` | `<container>~/.config/opencode/agents/acceptance.md` | The config already has its model entry. Set `OC_BIG_MODEL` in the environment. |
+| `configs/research/opencode-env` | `~/.config/opencode/opencode-env` | Env-file template. |
 | `skills/vendor/common.md` | — | Install the research skills you want, as its sections describe. |
 
 Start the service in the container with `opencode serve --hostname 0.0.0.0 --port 4096`, then call the v2 API on that port. Do not use the coding wrapper or `--standalone` here. Do not install `skills/custom/*` in this setup.
@@ -72,26 +72,7 @@ configs/                      # opencode v2 config, managed here and copied into
     opencode-env              # env-file template for the container service
 ```
 
-## 5. Installing
-
-Copy the item verbatim into the host's location:
-
-```
-# opencode v2 (config uses v2 fields: permissions, plugins, instructions, providers, mcp.servers; global config under ~/.config/opencode/, not ~/.opencode/)
-~/.config/opencode/skills/<skill-name>/            # copy skills/custom/<skill-name> here
-~/.config/opencode/agents/<agent-name>.md          # agents, user scope
-<project>/.opencode/agents/<agent-name>.md         # agents, project scope
-```
-
-To install `acceptance`, include its model entry from the setup's `opencode.json` and its dispatch rules from `configs/AGENTS.md`. Set `OC_BIG_MODEL` in the OpenCode server’s environment. When syncing a previous installation, remove any retired agent definitions and model entries. The live configuration holds copies, so repository changes do not update it automatically.
-
-`opencode.json` references `~/.config/opencode/machine.md` for machine-specific instructions. That file is intentionally outside this repo — each machine keeps its own, and OpenCode silently skips it when absent. Each setup's `behavior.md` is referenced the same way.
-
-## 6. Editing
-
-Match the conventions of existing files: skill, agent, and README documents start with a `#` title, instruction fragments in `configs/` start with a `##` section heading, and reference docs use numbered headings and `-` bullets with no `---` separators. Verify changes by inspection — the file tree is intact, every `SKILL.md` and agent file has YAML frontmatter (two `---` lines), no file starts with a `Status:` header, and every reference listed in a `SKILL.md` exists. Keep the skill split non-overlapping when adding content.
-
-## 7. References
+## 5. References
 
 External sources adapted by these skills:
 
