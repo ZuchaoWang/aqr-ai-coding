@@ -4,7 +4,7 @@ This file is for contributors to this repository. `configs/AGENTS.md` is the ins
 
 ## Repository purpose
 
-This repository holds custom AI-coding skills and agents. Skills give the host agent reusable guidance. Agents are subagents dispatched for specific tasks.
+This repository holds custom AI-coding skills and agents. Skills give the host agent reusable guidance. Agents are subagents dispatched for specific tasks. `README.md` is the single source for their list, descriptions, and auto-invocable vs manual-only split.
 
 Skills and agents in this repository ship documentation only, not executable code.
 
@@ -25,7 +25,7 @@ Skills and agents in this repository ship documentation only, not executable cod
 - Coding is launched through `configs/coding/opencode-wrapper`, installed as `opencode-<name>`. Standalone mode is a detail of that file, not the README.
 - Research is a container service driven through the v2 HTTP API, and its config has no MCP servers. README destinations for it are container paths backed by bind mounts. The env file is a template named `opencode-env`; per-service launch and env provisioning belong to the deployment, not this repo.
 - Both setups install `acceptance`. A request stops after five checks, and the report lists only failures, each with a location.
-- README covers the scenarios and their install tables only. It does not repeat the installing or editing rules that live here.
+- README covers the scenarios and their install tables only; install locations live there, and the editing rules live here.
 - The two `opencode.json` files duplicate the provider, model, and permission blocks; keep them in sync.
 
 ## Layout
@@ -45,6 +45,8 @@ configs/
     opencode-wrapper          # coding only: launcher template for the CLI
     opencode-env              # research only: env-file template for the container service
 ```
+
+## File formats and conventions
 
 Each `SKILL.md` starts with YAML frontmatter:
 
@@ -73,12 +75,6 @@ permissions:
 
 `mode: subagent` lets the host dispatch the agent. `hidden: true` keeps it out of the subagent catalog but lets the primary agent call it by name. An `effect: deny` rule on the `edit` action removes file-editing tools, not shell access.
 
-## Skills and agents currently in this repo
-
-See `README.md` — it is the single source for the skill and agent lists, their descriptions, and the auto-invocable vs manual-only split.
-
-## Conventions inside skill and agent files
-
 - Markdown files start with a top-level heading (`# Title`).
 - Reference docs use numbered headings and `-` bullets. No `---` horizontal separators.
 
@@ -99,25 +95,11 @@ When editing an agent:
 2. Keep the `description` accurate — the host uses it to decide when to dispatch the agent.
 3. If a change affects when or how the primary agent dispatches a hidden agent, update its rule in `configs/AGENTS.md` too.
 
-## Installing skills and agents
-
-These are opt-in. Skills that state a universal floor are typically installed at user scope; taste-based skills at project scope, only in projects that want them. Copy or symlink each item verbatim into the host's location.
-
-opencode (global config lives under `~/.config/opencode/`, not `~/.opencode/`):
-
-```
-~/.config/opencode/skills/<skill-name>/       # copy skills/custom/<skill-name> here
-~/.config/opencode/agents/<agent-name>.md     # agents, user scope
-<project>/.opencode/agents/<agent-name>.md    # agents, project scope
-```
-
-When installing an agent, include its model entry and set the environment variable it references. If the agent is hidden, include its dispatch rule from `configs/AGENTS.md`.
-
-The live OpenCode config at `~/.config/opencode/` holds copies, not symlinks. To update that installation, re-copy the changed items.
-
-## Keeping README in sync
+## Keeping README and installs in sync
 
 `README.md` is self-contained and does not duplicate this file. When a change here affects the skill list, the layout, or the install/sync workflow, update `README.md` to match.
+
+The live OpenCode config at `~/.config/opencode/` holds copies, not symlinks. To update an installation, re-copy the changed items.
 
 ## Verifying changes
 
