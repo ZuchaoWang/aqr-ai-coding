@@ -29,7 +29,7 @@ For literature search, reading, and evidence synthesis. This setup is deliberate
 | `configs/research/opencode.json` | `<container>~/.config/opencode/opencode.json` | The `plugins` array enables `opencode-planning-with-files`. Copy that plugin's companion skill `planning-with-files` from the same package into `<container>~/.config/opencode/skills/`. |
 | `configs/research/behavior.md` | `<container>~/.config/opencode/behavior.md` | Git workflow for research: commit everything to `master`, quietly, with no other branches and no remote. The config lists it under `instructions`. |
 | `configs/AGENTS.md` | `<container>~/.config/opencode/AGENTS.md` | Shared primary-agent instructions. |
-| `configs/research/opencode-env` | Anywhere | Copy it, fill in the values, and pass it with `docker run --env-file <file>`. |
+| `configs/research/opencode-env` | `~/.config/opencode/opencode-env` | Copy it as is, fill in the values, and pass it with `docker run --env-file` or Compose `env_file:`. It holds keys; keep it out of the repository. |
 | `skills/vendor/common.md` | — | Install the research skills you want, as its sections describe. |
 
 Start the service in the container with `opencode serve --hostname 0.0.0.0 --port 4096`, then call the v2 API on that port. Do not use the coding wrapper or `--standalone` here. Do not install `skills/custom/*` or `agents/acceptance.md` in this setup.
