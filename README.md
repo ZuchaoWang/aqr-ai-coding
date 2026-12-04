@@ -30,7 +30,7 @@ For research and data analysis. This setup is deliberately lightweight without c
 | `configs/research/behavior.md` | `<container>~/.config/opencode/behavior.md` | Git workflow for research: commit everything to `master`, quietly, with no remote and no long-lived branches. The config lists it under `instructions`. |
 | `configs/AGENTS.md` | `<container>~/.config/opencode/AGENTS.md` | Shared primary-agent instructions. |
 | `agents/acceptance.md` | `<container>~/.config/opencode/agents/acceptance.md` | The config already has its model entry. Set `OC_BIG_MODEL` in the environment. |
-| `configs/research/opencode-env` | `~/.config/opencode/opencode-env` | Env-file template; use one per service. |
+| `configs/research/opencode-env` | `<container>~/.config/opencode/opencode-env` | Env-file template; use one per service, at a distinct container path. |
 | `skills/vendor/common.md` | — | Install the research skills you want, as its sections describe. |
 
 ## 2. Skills
