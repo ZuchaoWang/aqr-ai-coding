@@ -22,17 +22,18 @@ For code work on a developer machine. OpenCode runs in the CLI through a wrapper
 
 ### 1.2 Research
 
-For literature search, reading, and evidence synthesis. This setup is deliberately lightweight: no custom skills and no `acceptance` agent. OpenCode runs inside a Docker container as a service, not in standalone CLI mode, and callers use the v2 HTTP API (`opencode serve`).
+For literature search, reading, and evidence synthesis. This setup is deliberately lightweight: no custom skills. It still installs the `acceptance` agent. OpenCode runs inside a Docker container as a service, not in standalone CLI mode, and callers use the v2 HTTP API (`opencode serve`).
 
 | From | To | Notes |
 | - | - | - |
 | `configs/research/opencode.json` | `<container>~/.config/opencode/opencode.json` | The `plugins` array enables `opencode-planning-with-files`. Copy that plugin's companion skill `planning-with-files` from the same package into `<container>~/.config/opencode/skills/`. |
 | `configs/research/behavior.md` | `<container>~/.config/opencode/behavior.md` | Git workflow for research: commit everything to `master`, quietly, with no other branches and no remote. The config lists it under `instructions`. |
 | `configs/AGENTS.md` | `<container>~/.config/opencode/AGENTS.md` | Shared primary-agent instructions. |
+| `agents/acceptance.md` | `<container>~/.config/opencode/agents/acceptance.md` | Add the `acceptance` model entry and set `OC_BIG_MODEL`, as described under [Installing](#5-installing). |
 | `configs/research/opencode-env` | `~/.config/opencode/opencode-env` | Copy it as is, fill in the values, and pass it with `docker run --env-file` or Compose `env_file:`. It holds keys; keep it out of the repository. |
 | `skills/vendor/common.md` | — | Install the research skills you want, as its sections describe. |
 
-Start the service in the container with `opencode serve --hostname 0.0.0.0 --port 4096`, then call the v2 API on that port. Do not use the coding wrapper or `--standalone` here. Do not install `skills/custom/*` or `agents/acceptance.md` in this setup.
+Start the service in the container with `opencode serve --hostname 0.0.0.0 --port 4096`, then call the v2 API on that port. Do not use the coding wrapper or `--standalone` here. Do not install `skills/custom/*` in this setup.
 
 The two `opencode.json` files duplicate the provider, model, and permission blocks. When you change one, change the other to match. The research config has no MCP servers.
 
@@ -66,7 +67,7 @@ configs/                      # opencode v2 config, managed here and copied into
     behavior.md               # coding git workflow: dev branch and merge rules
     opencode-wrapper          # launcher template for ~/.local/bin: sets vendor keys and OC_* models, runs opencode --standalone
   research/
-    opencode.json             # research config: planning-with-files plugin, no acceptance agent
+    opencode.json             # research config: planning-with-files plugin, acceptance agent
     behavior.md               # research git workflow: auto-commit to master, quietly, local only
     opencode-env              # env-file template for the container service
 ```
@@ -82,7 +83,7 @@ Copy the item verbatim into the host's location:
 <project>/.opencode/agents/<agent-name>.md         # agents, project scope
 ```
 
-To install `acceptance`, include its model entry from `configs/coding/opencode.json` and its dispatch rules from `configs/AGENTS.md`. Set `OC_BIG_MODEL` in the OpenCode server’s environment. When syncing a previous installation, remove any retired agent definitions and model entries. The live configuration holds copies, so repository changes do not update it automatically.
+To install `acceptance`, include its model entry from the setup's `opencode.json` and its dispatch rules from `configs/AGENTS.md`. Set `OC_BIG_MODEL` in the OpenCode server’s environment. When syncing a previous installation, remove any retired agent definitions and model entries. The live configuration holds copies, so repository changes do not update it automatically.
 
 `opencode.json` references `~/.config/opencode/machine.md` for machine-specific instructions. That file is intentionally outside this repo — each machine keeps its own, and OpenCode silently skips it when absent. Each setup's `behavior.md` is referenced the same way.
 

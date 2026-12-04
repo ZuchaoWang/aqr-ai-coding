@@ -57,7 +57,7 @@ Delegate independent subtasks on complex requests.
 
 ### Acceptance check
 
-Run an acceptance check for every complete autonomous request after final review and verification, but before reporting success, merging, or publishing, when the `acceptance` agent is installed. For report-only work, check the report as the deliverable and leave intentionally deferred work untouched.
+Run an acceptance check for every complete autonomous request after final review and verification, but before reporting success, merging, or publishing. For report-only work, check the report as the deliverable and leave intentionally deferred work untouched.
 
 1. **Write the completion report.** Say what was delivered, how each requirement was checked and what the check showed, why you made key decisions, and what remains open or unverified.
 2. **Dispatch `acceptance` by name.** Give it the original request and any agreed changes, the completion report, and the work location. Include relevant files or commits, check commands, how to open the UI if there is one, and any restrictions on checks.

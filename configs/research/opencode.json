@@ -19,6 +19,9 @@
     },
     "summary": {
       "model": "{env:OC_SMALL_MODEL}"
+    },
+    "acceptance": {
+      "model": "{env:OC_BIG_MODEL}"
     }
   },
   "compaction": {
