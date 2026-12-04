@@ -26,7 +26,7 @@ For literature search, reading, and evidence synthesis. This setup is deliberate
 
 | From | To | Notes |
 | - | - | - |
-| `configs/research/opencode.json` | `<container>~/.config/opencode/opencode.json` | The `plugins` array enables `opencode-planning-with-files`. Copy that plugin's companion skill `planning-with-files` from the same package into `<container>~/.config/opencode/skills/`. |
+| `configs/research/opencode.json` | `<container>~/.config/opencode/opencode.json` | The `plugins` array enables `opencode-planning-with-files@1.2.3`. Install its companion skill `planning-with-files` from the plugin's repository (`OthmanAdi/planning-with-files`) into `<container>~/.config/opencode/skills/`. |
 | `configs/research/behavior.md` | `<container>~/.config/opencode/behavior.md` | Git workflow for research: commit everything to `master`, quietly, with no remote and no long-lived branches. The config lists it under `instructions`. |
 | `configs/AGENTS.md` | `<container>~/.config/opencode/AGENTS.md` | Shared primary-agent instructions. |
 | `agents/acceptance.md` | `<container>~/.config/opencode/agents/acceptance.md` | The config already has its model entry. Set `OC_BIG_MODEL` in the environment. |
@@ -78,5 +78,5 @@ External sources adapted by these skills:
 
 - [Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) (M. Nygard, 2011) — the Architecture Decision Record format adapted in `aqr-doc-pattern`'s decision-record criteria.
 - [architecture-decision-record](https://github.com/joelparkerhenderson/architecture-decision-record) (J. P. Henderson) — ADR templates and writing guidance.
-- [Presentational and Container Components](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0) (D. Abramov) — the presentational/container distinction adapted in `aqr-code-pattern/reference/frontend/architecture.md` §1.3.
+- [Presentational and Container Components](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0) (D. Abramov) — the presentational/container distinction adapted in `skills/custom/aqr-code-pattern/reference/frontend/architecture.md` §1.3.
 - [Software Architecture skill](https://github.com/davila7/claude-code-templates/blob/main/cli-tool/components/skills/development/software-architecture/SKILL.md) (claude-code-templates) — the library-first / NIH guidance and code-quality rules adapted in `aqr-code-pattern`.
