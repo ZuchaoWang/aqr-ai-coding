@@ -8,13 +8,13 @@ Both setups install the same `configs/AGENTS.md` and can use the third-party ski
 
 ### 1.1 Coding
 
-For code work on a developer machine. OpenCode runs in the CLI through a wrapper (`opencode-wrapper`).
+For code work on a developer machine. OpenCode runs in the CLI through `opencode-wrapper`, installed as `opencode-<name>`.
 
 | From | To | Notes |
 | - | - | - |
 | `configs/coding/opencode.json` | `~/.config/opencode/opencode.json` | The `plugins` array enables `superpowers`. |
 | `configs/coding/behavior.md` | `~/.config/opencode/behavior.md` | Git workflow for code: integrate into `dev`, task branches, merge only when asked. The config lists it under `instructions`. |
-| `configs/coding/opencode-wrapper` | `~/.local/bin/<name>` | Fill in the API keys and `OC_*` values, then `chmod +x`. Start OpenCode with it. |
+| `configs/coding/opencode-wrapper` | `~/.local/bin/opencode-<name>` | Fill in the API keys and `OC_*` values, then `chmod +x`. Start OpenCode with it. |
 | `configs/AGENTS.md` | `~/.config/opencode/AGENTS.md` | Shared primary-agent instructions. |
 | `skills/custom/*` | `~/.config/opencode/skills/<skill-name>/` | Drop the `custom/` level. |
 | `agents/acceptance.md` | `~/.config/opencode/agents/acceptance.md` | The config already has its model entry. Set `OC_BIG_MODEL` in the environment. |
